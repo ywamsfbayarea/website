@@ -2,7 +2,10 @@
 # Needs two repository secrets (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN   a Cloudflare API token ("Edit Cloudflare Workers" template + D1 Edit)
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account ID
-# The service's own secrets (GITHUB_TOKEN, SETUP_KEY, RESEND_KEY, FORM_TO) are entered in the Cloudflare dashboard, never here.
+# The service's own secrets can be kept here too, as repository secrets, and are copied to Cloudflare as encrypted Worker
+# secrets on every run (only the ones that are set; values are never printed):
+#   SETUP_KEY, ADMIN_GITHUB_TOKEN (becomes GITHUB_TOKEN on the Worker), RESEND_KEY, FORM_TO
+# (Entering them in the Cloudflare dashboard as "Secret" works as well.)
 # Runs when service/ changes, or from the Actions tab ("Run workflow").
 name: Deploy admin service
 
@@ -62,3 +65,19 @@ jobs:
           url=$(grep -o 'https://[A-Za-z0-9.-]*workers\.dev' deploy.log | head -1)
           echo "::notice title=Service address::$url"
           [ -n "$url" ] && curl -s --max-time 20 "$url/health" || true
+      - name: Copy the service's secrets to Cloudflare
+        if: steps.check.outputs.ok == 'true'
+        env:
+          S_SETUP_KEY: ${{ secrets.SETUP_KEY }}
+          S_GITHUB_TOKEN: ${{ secrets.ADMIN_GITHUB_TOKEN }}
+          S_RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          S_FORM_TO: ${{ secrets.FORM_TO }}
+        run: |
+          for name in SETUP_KEY GITHUB_TOKEN RESEND_KEY FORM_TO; do
+            var="S_$name"; val="${!var}"
+            if [ -n "$val" ]; then
+              printf '%s' "$val" | npx wrangler secret put "$name" >/dev/null && echo "$name: set" || { echo "::error::Could not set $name"; exit 1; }
+            else
+              echo "$name: not in GitHub secrets (left as it is on Cloudflare)"
+            fi
+          done
