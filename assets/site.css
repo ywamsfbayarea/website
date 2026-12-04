@@ -170,6 +170,14 @@ blockquote { margin: 0; }
 .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff;
   animation: cue 1.8s var(--ease) infinite; }
 
+/* "buttons around a photo" (Places map): equal buttons, spread evenly beside the photo, no spacer guesswork */
+@media (min-width: 1025px) { .row-btnmap > .col:not(:has(.b-image)) { display: flex; flex-direction: column; justify-content: space-evenly; } }
+.row-btnmap .b-spacer { display: none; }
+.sec-btnmap .b-button { text-align: center; }
+.sec-btnmap .btn { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 260px); min-height: 64px;
+  padding: 14px 12px; font-size: 12px; letter-spacing: .1em; line-height: 1.35; text-align: center; text-wrap: balance; }
+.sec-btnmap .b-image img { border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(19, 21, 22, .45); }
+
 /* ---------- blocks */
 .b-image { margin: 0; }
 .b-image img { width: 100%; }
@@ -355,6 +363,16 @@ blockquote { margin: 0; }
   .sec { padding: 96px var(--pad); }
   .sec-img { padding: 150px var(--pad); }
   .has-hero main > .sec-img:first-child { padding-top: 220px; }
+  /* "buttons around a photo" on tablets and phones: the photo first, then the buttons two to a line */
+  .sec-btnmap > .sec-in, .content.sec-btnmap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .sec-btnmap .row, .sec-btnmap .col { display: contents; }
+  .sec-btnmap .row::after, .content.sec-btnmap::after, .sec-btnmap .b-spacer { display: none; }
+  .sec-btnmap .sec-in > *, .content.sec-btnmap > *, .sec-btnmap .b { order: 2; }
+  .sec-btnmap .sec-in > :first-child, .content.sec-btnmap > :first-child { order: 0; width: 100%; }
+  .sec-btnmap .b-image { order: 1; width: 100%; padding: 0 0 16px; }
+  .sec-btnmap .b-image img { max-width: 480px; margin: 0 auto; }
+  .sec-btnmap .b-button { padding: 0; width: calc(50% - 7px); max-width: 320px; }
+  .sec-btnmap .btn { width: 100%; min-height: 60px; }
   .home.has-hero main > .sec:first-child { --hero-top: 140px; padding-top: 140px; }
   .post-title { font-size: 46px; }
 }
@@ -408,6 +426,7 @@ blockquote { margin: 0; }
   .b-button.al-left, .b-button.al-right { text-align: center; }
   /* columns stack on phones, so the spacers that placed buttons beside a photo only leave big gaps: drop them */
   .col > .b-spacer, .col:empty { display: none; }
+  .sec-btnmap .b-button { width: 100%; max-width: 360px; }
   .col > .b-button + .b-button, .b-button + .b-button { padding-top: 0; }
   .cards { grid-template-columns: 1fr; gap: 44px; }
   .card-title { font-size: 24px; }

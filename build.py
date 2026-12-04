@@ -141,6 +141,18 @@ def render_items(items, key, ctx, width=12, top=False):
         out.append(h)
     return ''.join(out)
 
+def is_btnmap(it):
+    """A row with a photo in one column and only buttons (and spacers) in two or more others, like the Places map
+    with a region button on each side. These get evenly sized buttons, and on smaller screens the photo then a grid of buttons."""
+    if not isinstance(it, dict) or it.get('t') != 'row': return False
+    img = btn = 0
+    for c in it.get('cols') or []:
+        kinds = {x.get('t') for x in (c.get('items') or []) if isinstance(x, dict)}
+        if 'image' in kinds: img += 1
+        elif kinds and kinds <= {'button', 'spacer'} and 'button' in kinds: btn += 1
+        elif kinds: return False
+    return img == 1 and btn >= 2
+
 def render_item(it, key, ctx, width):
     t = it.get('t')
     fl = ''
@@ -151,7 +163,7 @@ def render_item(it, key, ctx, width):
         cols = ''.join('<div class="col" style="--w:%.4f%%">%s</div>' % (
             100.0 * int(c.get('span') or 1) / total, render_items(c.get('items'), '%s.cols.%d.items' % (key, j), ctx, int(c.get('span') or 12)))
             for j, c in enumerate(it.get('cols', [])))
-        return '<div class="row">%s</div>' % cols
+        return '<div class="row%s">%s</div>' % (' row-btnmap' if is_btnmap(it) else '', cols)
     if t == 'text':
         return '<div class="b b-text%s"%s>%s</div>' % (fl, E(key + '.html'), rich(it.get('html')))
     if t == 'spacer':
@@ -344,6 +356,7 @@ def shell(st, page, body, ctx, edit_file):
 def section_html(sec, key, ctx, page_type):
     bg = sec.get('background') or {}
     items = render_items(sec.get('items'), key + '.items', ctx, top=True)
+    extra = ' sec-btnmap' if any(is_btnmap(x) for x in sec.get('items') or []) else ''
     if photo_ok(bg.get('src')):
         focus = bg.get('focus') or '0.5,0.5'
         try: fx, fy = [float(x) * 100 for x in focus.split(',')]
@@ -351,8 +364,8 @@ def section_html(sec, key, ctx, page_type):
         im = img_tag(bg['src'], '', '100vw', 'bg', key + '.background.src', lazy=ctx['first_bg_done'],
                      extra='style="object-position:%.0f%% %.0f%%"' % (fx, fy))
         ctx['first_bg_done'] = True
-        return '<section class="sec sec-img" id="%s">%s<div class="sec-in">%s</div></section>' % (esc(sec.get('id')), im, items)
-    return '<section class="sec" id="%s"><div class="sec-in">%s</div></section>' % (esc(sec.get('id')), items)
+        return '<section class="sec sec-img%s" id="%s">%s<div class="sec-in">%s</div></section>' % (extra, esc(sec.get('id')), im, items)
+    return '<section class="sec%s" id="%s"><div class="sec-in">%s</div></section>' % (extra, esc(sec.get('id')), items)
 
 SHARE = [('Facebook', 'https://www.facebook.com/sharer/sharer.php?u=%s'), ('Twitter', 'https://twitter.com/intent/tweet?url=%s'),
          ('Tumblr', 'https://www.tumblr.com/share/link?url=%s'), ('Pinterest', 'https://www.pinterest.com/pin/create/link/?url=%s')]
@@ -380,7 +393,8 @@ def body_for(page, ef, ctx):
                 E(ef + '|heading'), esc(page.get('heading') or page.get('title')), render_items(s.get('items'), key + '.items', ctx),
                 post_footer(page, ctx)))
         elif s.get('items') or typ != 'list':
-            out.append('<div class="content">%s</div>' % render_items(s.get('items'), key + '.items', ctx, top=True))
+            out.append('<div class="content%s">%s</div>' % (' sec-btnmap' if any(is_btnmap(x) for x in s.get('items') or []) else '',
+                                                          render_items(s.get('items'), key + '.items', ctx, top=True)))
     if typ == 'list':
         cards = []
         for j, p in enumerate(page.get('posts') or []):
