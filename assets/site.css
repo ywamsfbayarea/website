@@ -135,8 +135,20 @@ blockquote { margin: 0; }
 .sec-img .b-image img { margin: 0 auto; }
 .has-hero main > .sec-img:first-child { padding-top: 300px; }
 .sec-img .b-quote blockquote { color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
-.home .sec:first-child { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-top: 240px; }
-.home .sec:first-child > .sec-in { width: 100%; }
+/* home page's first photo: exactly one screen (under the black top bar), logo, words and buttons centred in it */
+.home.has-hero main > .sec:first-child { --hero-top: 178px; height: calc(100vh - 62px); height: calc(100svh - 62px); min-height: 520px;
+  display: flex; align-items: center; padding: var(--hero-top) var(--pad) 84px; }
+.home main > .sec:first-child > .sec-in { width: 100%; max-width: 860px; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 3svh, 30px); }
+.home main > .sec:first-child .sec-in > * { width: 100%; margin: 0; }
+.home main > .sec:first-child .b { padding: 0; }
+.home main > .sec:first-child .b-image img { width: auto; max-width: min(100%, 520px); max-height: clamp(80px, calc(100svh - var(--hero-top) - 340px), 220px); }
+.home main > .sec:first-child .nw { margin: 0; }
+.home main > .sec:first-child h2 { margin: 0; text-wrap: balance; font-size: 13px; line-height: 1.7; text-shadow: 0 1px 14px rgba(0, 0, 0, .45); }
+/* its buttons sit side by side with an even gap (empty layout columns are ignored) */
+.home main > .sec:first-child .sec-in > .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; margin: 0; }
+.home main > .sec:first-child .sec-in > .row .row, .home main > .sec:first-child .sec-in > .row .col { display: contents; }
+.home main > .sec:first-child .b-button { text-align: center; }
+.home main > .sec:first-child .sec-in > .row::after, .home main > .sec:first-child .sec-in > .row .row::after { display: none; }
 .sec-in, .content > * { max-width: 1600px; margin-left: auto; margin-right: auto; }
 .row { display: flex; margin: 0 calc(-1 * var(--gut)); }
 .col { flex: 0 0 var(--w); max-width: var(--w); padding: 0 var(--gut); min-width: 0; }
@@ -343,6 +355,7 @@ blockquote { margin: 0; }
   .sec { padding: 96px var(--pad); }
   .sec-img { padding: 150px var(--pad); }
   .has-hero main > .sec-img:first-child { padding-top: 220px; }
+  .home.has-hero main > .sec:first-child { --hero-top: 140px; padding-top: 140px; }
   .post-title { font-size: 46px; }
 }
 @media (max-width: 860px) {
@@ -359,7 +372,7 @@ blockquote { margin: 0; }
   .brand img, .stuck .head .brand img { width: 50px; }
   .nav { display: none; }
   .menu-btn { display: block; }
-  .home .sec:first-child { min-height: 92vh; min-height: 92svh; padding-top: 120px; padding-bottom: 110px; }
+  .home.has-hero main > .sec:first-child { --hero-top: 72px; height: 100vh; height: 100svh; min-height: 460px; padding-top: 96px; padding-bottom: 84px; }
   .has-hero main > .sec-img:first-child { padding-top: 140px; }
   .type-list .sec-img, .type-list.has-hero main > .sec-img:first-child { height: 240px; padding: 0; }
   .sec { padding: 72px var(--pad); }
@@ -393,6 +406,9 @@ blockquote { margin: 0; }
   .row { display: block; margin: 0; }
   .col { max-width: none; padding: 0; }
   .b-button.al-left, .b-button.al-right { text-align: center; }
+  /* columns stack on phones, so the spacers that placed buttons beside a photo only leave big gaps: drop them */
+  .col > .b-spacer, .col:empty { display: none; }
+  .col > .b-button + .b-button, .b-button + .b-button { padding-top: 0; }
   .cards { grid-template-columns: 1fr; gap: 44px; }
   .card-title { font-size: 24px; }
   .mnav .nav-item { font-size: 30px; }
