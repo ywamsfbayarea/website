@@ -34,7 +34,10 @@ GitHub key (the admin page explains how), and every editor signs in with a name 
 
 ## 3. The service's secrets (Cloudflare dashboard)
 
-Workers & Pages → **ywamsfbayarea-admin → Settings → Variables and Secrets → Add**, type **Secret**:
+Easiest: GitHub → the `website` repository → **Settings → Secrets and variables → Actions → New repository secret**, then
+**Actions → Deploy admin service → Run workflow**, which copies them to Cloudflare as encrypted secrets. Use these names
+(the GitHub key is called `ADMIN_GITHUB_TOKEN` there, because GitHub reserves names starting with `GITHUB_`).
+Or in Cloudflare: Workers & Pages → **ywamsfbayarea-admin → Settings → Variables and Secrets → Add**, type **Secret**:
 
 - `SETUP_KEY`: make up a long phrase (five or more random words). You'll type it once, at first sign-in.
 - `GITHUB_TOKEN`: on github.com, signed in as an owner of the `ywamsfbayarea` organization: Settings → Developer
