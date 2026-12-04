@@ -36,6 +36,9 @@ Open `/admin/`, enter the SETUP_KEY, create the first administrator, then invite
    - Change the **CNAME** `www` from `ext-cust.squarespace.com` to `ywamsfbayarea.github.io`.
    - **Do not touch the MX records** (Google Workspace email) or any TXT records you don't recognise.
 3. Delete the repository variables `SITE_BASE` and `INDEXING`, then Actions → Build site → Run workflow.
+   In `service/wrangler.toml` remove `https://ywamsfbayarea.github.io` from ALLOWED_ORIGINS and set ADMIN_URL / SITE_URL back to
+   `https://ywamsfbayarea.org/admin/` and `https://ywamsfbayarea.org/` (pushing redeploys the service). The admin is then at
+   https://ywamsfbayarea.org/admin/ (accounts carry over).
 4. Back in Pages settings, wait for the DNS check, then tick **Enforce HTTPS** (can take up to an hour).
 5. GitHub org → Settings → Pages → **verify the domain** (adds one TXT record) so nobody else can claim it.
 

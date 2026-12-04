@@ -21,7 +21,9 @@
   var REPO = 'ywamsfbayarea/website', BRANCH = 'main', API = 'https://api.github.com', SITE_ORIGIN = 'https://ywamsfbayarea.org';
   var KEYS_PATH = 'admin/keys.json', ITER = 600000, IDLE_MS = 30 * 60 * 1000, MIN_PW = 14;
   // The site this admin edits: the page's own address (the real domain, or a local copy on localhost), else the real domain.
-  var SITE = (/^(https:\/\/[^/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(location.origin) ? location.origin : SITE_ORIGIN) + '/';
+  // the site is wherever this admin page is, minus "admin/" (the domain root, or /website/ on the github.io preview)
+  var SITE = /^(https:\/\/[^/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(location.origin)
+    ? location.origin + location.pathname.replace(/admin\/[^/]*$/, '') : SITE_ORIGIN + '/';
   var RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/content/';   // photos not on the built site yet
   var SERVICE = ((document.querySelector('meta[name="admin-service"]') || {}).content || '').trim().replace(/\/+$/, '');
   var LS = { get: function (k) { try { return localStorage.getItem('ywamsfba.' + k); } catch (e) { return null; } }, set: function (k, v) { try { if (v == null) localStorage.removeItem('ywamsfba.' + k); else localStorage.setItem('ywamsfba.' + k, v); } catch (e) {} } };
