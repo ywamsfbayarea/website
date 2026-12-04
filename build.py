@@ -12,6 +12,7 @@ is used by non-developers, so nothing they type can break a page or add a script
 Text, photos and buttons carry data-edit / data-edit-img hooks so the admin's Visual editor can edit them in place.
 """
 import hashlib, html, json, os, re, shutil, sys
+from html.parser import HTMLParser
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +21,9 @@ OUT = os.path.join(ROOT, os.environ.get('OUT', '_site'))
 BASE = os.environ.get('BASE', '/')
 SITE_URL = os.environ.get('SITE_URL', 'https://ywamsfbayarea.org').rstrip('/')
 INDEXING = os.environ.get('INDEXING', '1') == '1'
-SIZES = (800, 1600)  # resized photo copies made for phones and normal screens
+SIZES = (800, 1600)
+PAGE_TYPES = ('index', 'page', 'list', 'post')
+RESERVED = {'admin', 'assets', 'uploads', '404', 'sitemap.xml', 'robots.txt'}  # resized photo copies made for phones and normal screens
 
 def esc(s): return html.escape(str(s or ''), quote=True)
 
@@ -40,28 +43,42 @@ def asset(p): return BASE + p.lstrip('/')
 
 # ---------------------------------------------------------------- rich text (same rules the admin uses)
 TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'strong', 'em', 'u', 'a', 'br', 'ul', 'ol', 'li', 'blockquote', 's', 'sup', 'sub'}
+RENAME = {'b': 'strong', 'i': 'em'}
+DROP_WITH_CONTENT = {'script', 'style', 'iframe', 'object', 'embed', 'template', 'noscript', 'textarea', 'title', 'svg', 'math', 'select'}
+
+class _Rich(HTMLParser):
+    """Rebuilds rich text from a real HTML parse: only the allowed tags, every text node escaped."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.open, self.skip = [], [], 0
+    def handle_starttag(self, tag, attrs):
+        tag = RENAME.get(tag, tag)
+        if tag in DROP_WITH_CONTENT: self.skip += 1; return
+        if self.skip or tag not in TAGS: return
+        if tag == 'br': self.out.append('<br>'); return
+        a = dict((k, v or '') for k, v in attrs)
+        extra = ''
+        if tag == 'a':
+            extra = ' href="%s"' % esc(url(a.get('href')) or '#')
+            if a.get('target') == '_blank': extra += ' target="_blank" rel="noopener"'
+        if tag in ('p', 'h1', 'h2', 'h3', 'h4') and a.get('class') in ('ta-center', 'ta-right'): extra += ' class="%s"' % a['class']
+        self.out.append('<%s%s>' % (tag, extra)); self.open.append(tag)
+    def handle_startendtag(self, tag, attrs):
+        if RENAME.get(tag, tag) == 'br' and not self.skip: self.out.append('<br>')
+    def handle_endtag(self, tag):
+        tag = RENAME.get(tag, tag)
+        if tag in DROP_WITH_CONTENT: self.skip = max(0, self.skip - 1); return
+        if self.skip or tag not in self.open: return
+        while self.open:
+            t = self.open.pop(); self.out.append('</%s>' % t)
+            if t == tag: break
+    def handle_data(self, data):
+        if not self.skip: self.out.append(esc(data).replace('&#x27;', "'").replace('&quot;', '"'))
+
 def rich(s):
-    """Re-check rich text from content/: only the allowed tags, links through url(), no other attributes."""
-    s = str(s or '')
-    def tag(m):
-        close, name, attrs = m.group(1), m.group(2).lower(), m.group(3) or ''
-        if name in ('b',): name = 'strong'
-        if name in ('i',): name = 'em'
-        if name not in TAGS: return ''
-        if close: return '</%s>' % name
-        if name == 'br': return '<br>'
-        out = ''
-        if name == 'a':
-            h = re.search(r'href\s*=\s*"([^"]*)"', attrs) or re.search(r"href\s*=\s*'([^']*)'", attrs)
-            target = 'target="_blank"' in attrs
-            out = ' href="%s"' % esc(url(html.unescape(h.group(1))) if h else '#')
-            if target: out += ' target="_blank" rel="noopener"'
-        c = re.search(r'class\s*=\s*"(ta-(?:center|right))"', attrs)
-        if c and name in ('p', 'h1', 'h2', 'h3', 'h4'): out += ' class="%s"' % c.group(1)
-        return '<%s%s>' % (name, out)
-    s = re.sub(r'<(script|style)[^>]*>.*?</\1\s*>', '', s, flags=re.S | re.I)
-    s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
-    return re.sub(r'<(/?)([a-zA-Z0-9]+)([^>]*)>', tag, s)
+    """Re-check rich text from content/ (the admin uses the same allow-list)."""
+    p = _Rich(); p.feed(str(s or '')); p.close()
+    return ''.join(p.out) + ''.join('</%s>' % t for t in reversed(p.open))
 
 def plain(s): return re.sub(r'<[^>]+>', '', str(s or ''))
 
@@ -297,7 +314,7 @@ def shell(st, page, body, ctx, edit_file):
            og_image=('<meta property="og:image" content="%s">\n' % esc(SITE_URL + '/' + share)) if share else '',
            edit_file=esc(edit_file), favicon=esc(asset(st.get('favicon') or 'assets/favicon.png')), fonts=FONTS,
            css=esc(asset('assets/site.css?v=' + ctx['v'])), js=esc(asset('assets/site.js?v=' + ctx['v'])), analytics=analytics,
-           body_cls=('home' if is_home else 'type-' + page.get('type', 'page')) + (' has-hero' if hero else ''), service=service,
+           body_cls=('home' if is_home else 'type-' + (page.get('type') if page.get('type') in PAGE_TYPES else 'page')) + (' has-hero' if hero else ''), service=service,
            tagline=esc(st.get('tagline')), head_cls=' over' if hero else '', home=esc(asset('')), site=esc(site),
            logo=img_tag(logo, site + ' logo', '180px', 'logo', 'settings.json|logo', lazy=False) if logo else esc(site),
            nav=nav_html(st, 'nav'), mnav=nav_html(st, 'mnav'), body=body, foot_links=foot_links, note=note, year=date.today().year)
@@ -361,9 +378,14 @@ def main():
         if not f.endswith('.json'): continue
         page = json.load(open(os.path.join(pages_dir, f), encoding='utf-8'))
         if page.get('hidden'): continue
-        path = page.get('path') or '/'
-        if not re.match(r'^/([a-z0-9][a-z0-9-]*/)*$', path):
-            print('skipping page with odd path', f, path, file=sys.stderr); continue
+        # the address always comes from the file name (home.json = /, east-bay--berkeley.json = /east-bay/berkeley/)
+        name = f[:-5]
+        if not re.match(r'^[a-z0-9][a-z0-9-]*$', name) or name.split('--')[0] in RESERVED:
+            print('skipping page with a reserved or odd file name', f, file=sys.stderr); continue
+        path = '/' if name == 'home' else '/' + '/'.join(name.split('--')) + '/'
+        if page.get('path') not in (None, path): print('note: %s says path %r; using %r' % (f, page.get('path'), path), file=sys.stderr)
+        page['path'] = path
+        if page.get('type') not in PAGE_TYPES: page['type'] = 'page'
         ef = 'pages/' + f
         ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False}
         body = body_for(page, ef, ctx)

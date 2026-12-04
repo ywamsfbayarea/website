@@ -18,7 +18,7 @@ links the Bay Area site already had; they're fine.
 | Path | What |
 |---|---|
 | `content/settings.json` | Menu (with folders), tagline, logo, footer links, form email, analytics IDs |
-| `content/pages/<name>.json` | One file per page. `name` = URL path with `/` → `--`; home = `home.json` |
+| `content/pages/<name>.json` | One file per page. The address always comes from the file name (`/` → `--`; home = `home.json`); the `path` field must match it |
 | `content/redirects.json` | Old addresses → new pages (Squarespace URL mappings, menu folder addresses) |
 | `content/uploads/` | Photos (originals). The build makes 800/1600px copies in `_cache/` |
 | `build.py` | The generator: content → `_site/` (HTML, sitemap, robots, 404, redirect pages) |
@@ -46,7 +46,9 @@ the Donate page's giving chooser is one).
 - `index` = the home page style: stacked full-width sections, photo bands with white text.
 - A page whose first section has a background photo gets the transparent header over it (white menu), like Squarespace did.
 - Rich text allows p, h1–h4, strong, em, u, a, br, ul, ol, li, blockquote; `class="ta-center|ta-right"` on paragraphs/headings.
-  `rich()` in build.py re-checks everything; links go through `url()` (site paths, https, mailto, tel only).
+  `rich()` in build.py rebuilds it from a real HTML parse (allowed tags only, text escaped); links go through `url()`
+  (site paths, https, mailto, tel only). The service refuses changed page addresses and unknown types; hiding a page,
+  changing its type or any code block needs an administrator.
 
 ## Build and preview
 

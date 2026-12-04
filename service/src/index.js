@@ -87,9 +87,12 @@ function codeBlocks(text) {
   })(d);
   return out;
 }
+const PAGE_TYPES = ['index', 'page', 'list', 'post'];
+function pageMeta(text) { try { const d = JSON.parse(text); return JSON.stringify([d.hidden || false, d.type || '', d.noindex || false]); } catch (e) { return ''; } }
 function adminOnly(path, oldText, newText) {
   if (!PAGE_PATH.test(path)) return false;
-  if (oldText == null) return true;
+  if (oldText == null) return true;  // new pages: administrators only
+  if (pageMeta(oldText) !== pageMeta(newText)) return true;  // hiding a page or changing its type
   return JSON.stringify(codeBlocks(oldText)) !== JSON.stringify(codeBlocks(newText));
 }
 function canPublish(user, path, needsAdmin) {
@@ -235,7 +238,13 @@ function checkContent(path, content) {
   if (content.length > 900000) fail(413, 'That’s too much text for one save.');
   let d; try { d = JSON.parse(content); } catch (e) { fail(400, 'That content isn’t valid.'); }
   if (!d || typeof d !== 'object' || Array.isArray(d)) fail(400, 'That content isn’t valid.');
-  if (PAGE_PATH.test(path) && !Array.isArray(d.sections)) fail(400, 'A page needs its sections.');
+  if (PAGE_PATH.test(path)) {
+    if (!Array.isArray(d.sections)) fail(400, 'A page needs its sections.');
+    // a page's address always follows its file name, so nobody can point one page at another page's (or the admin's) address
+    const want = pathFromName(path.replace(/^content\/pages\//, '').replace(/\.json$/, ''));
+    if (d.path !== undefined && d.path !== want) fail(400, 'A page’s address can’t be changed here.');
+    if (d.type !== undefined && !PAGE_TYPES.includes(d.type)) fail(400, 'That page type isn’t known.');
+  }
 }
 function commitMessage(summary, path, who, approver) {
   const what = cleanName(summary) || path.replace(/^content\//, '');

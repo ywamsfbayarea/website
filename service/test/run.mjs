@@ -137,6 +137,9 @@ for (const bad of ['admin/keys.json', 'content/../admin/keys.json', 'content/pag
 ok('only settings.json and content/pages/<name>.json can be read or changed (not keys, workflows, code or other folders)');
 r = await call('PUT', '/content', { path: HOME, content: '{not json' }, admin); assert.equal(r.status, 400);
 r = await call('PUT', '/content', { path: HOME, content: '{"title":"No sections"}' }, admin); assert.equal(r.status, 400); ok('broken content is refused');
+r = await call('PUT', '/content', { path: BERK, content: pageText(BERK, (d) => { d.path = '/admin/'; }), summary: 'Page: Berkeley' }, admin); assert.equal(r.status, 400); ok('a page can’t be given another address (even by an administrator)');
+r = await call('PUT', '/content', { path: BERK, content: pageText(BERK, (d) => { d.type = 'evil" onload="x'; }), summary: 'Page: Berkeley' }, admin); assert.equal(r.status, 400); ok('unknown page types are refused');
+r = await call('PUT', '/content', { path: BERK, content: pageText(BERK, (d) => { d.hidden = true; }), summary: 'Page: Berkeley' }, editor); assert.equal(r.published, false); assert.match(r.reviewers, /administrator/); ok('an editor hiding a page waits for an administrator');
 
 // contributor → editor approval (page content)
 const m0 = mails.length;
