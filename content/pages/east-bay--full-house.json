@@ -1,0 +1,60 @@
+{
+ "path": "/east-bay/full-house/",
+ "title": "Full House (Dublin)",
+ "description": "EQUIPPING PEOPLE FOR MISSIONS AT HOME AND ABROAD",
+ "type": "post",
+ "heading": "Full House (Dublin)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screenshot-2026-05-01-062945-berkeley-8c395a.png",
+         "alt": "",
+         "w": 993,
+         "h": 556
+        }
+       ]
+      },
+      {
+       "span": 9,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p>YWAM Full House conducts Discipleship Training Courses for those working full time jobs in the San Francisco Bay area over 10 weekends throughout the year in Korean and English.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn More",
+         "url": "http://ywamfullhouse.org/",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "map",
+     "lat": 37.7159396,
+     "lng": -121.91012209999997,
+     "zoom": 12,
+     "title": "",
+     "address": "Dublin, CA",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

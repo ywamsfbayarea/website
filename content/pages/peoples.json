@@ -1,0 +1,102 @@
+{
+ "path": "/peoples/",
+ "title": "People",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">Peoples</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/zac-durant-76hhaki5jxi-unsplash-c8ca50.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1668,
+         "h": 1668,
+         "link": "/the-unhoused",
+         "caption": "<p>The Unhoused</p>"
+        },
+        {
+         "t": "image",
+         "src": "uploads/eliott-reyna-5krz3uodkc4-unsplash-822a0e.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1590,
+         "h": 1590,
+         "link": "/young-adults",
+         "caption": "<p>Young Adults</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/jason-leung-zn2uhbtlriy-unsplash-244f7c.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2499,
+         "h": 2499,
+         "link": "/immigrants",
+         "caption": "<p>Immigrant Communities</p>"
+        },
+        {
+         "t": "image",
+         "src": "uploads/unsplash-image-hof1bwoet-q-537313.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1667,
+         "h": 1667,
+         "link": "/alumni",
+         "caption": "<p>Alumni</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/luis-galvez-i8gqvrdcxzy-unsplash-4eee3d.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1866,
+         "h": 1866,
+         "link": "/vulnerable",
+         "caption": "<p>Women &amp; Children</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ethan-johnson-izuyv6bbfqw-unsplash-a92f43.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1731,
+         "h": 1731,
+         "link": "/youth",
+         "caption": "<p>Youth</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "path": "/north-bay/",
+ "title": "North Bay",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "YWAM Santa Rosa",
+   "url": "/north-bay/santarosa",
+   "image": "uploads/unsplash-image-l3qqtgxkjta-984c47.jpg",
+   "excerpt": "<p>Equipping Missionaries to thrive through coaching, debrief, and training…</p>"
+  },
+  {
+   "title": "Sausalito",
+   "url": "/north-bay/sausalito",
+   "image": "uploads/arjun-nair-bhxcropduuu-unsplash-df8b55.jpg",
+   "excerpt": "<p>COME PIONEER A MINISTRY TO ARTISTIC COMMUNITY OF SAUSALITO!</p>"
+  },
+  {
+   "title": "YWAM Frontier Missions",
+   "url": "https://www.ywamfm.org/",
+   "image": "uploads/larm-rmah-aeatunvneik-unsplash-f21e3d.jpg",
+   "excerpt": "<p>RELATIONALLY CONNECTED TO AND INCLUDED IN THE YWAM SF BAY AREA FAMILY</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/sebastien-gabriel-xorffupufeu-unsplash-f63cf4.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

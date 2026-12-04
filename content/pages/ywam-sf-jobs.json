@@ -1,0 +1,399 @@
+{
+ "path": "/ywam-sf-jobs/",
+ "title": "YWAM SF Jobs",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">YWAM San Francisco (Tenderloin)</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>STAFF OPENINGS &amp; contact form</h2>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "image",
+     "src": "uploads/image-fcfebe.jpg",
+     "alt": "",
+     "w": 2500,
+     "h": 1007
+    },
+    {
+     "t": "text",
+     "html": "<h1><strong>Marketing and Development</strong></h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>MARKETING MANAGER</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Description 1</h2><h2>- Description 2</h2><h2>- Description 3</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>VIDEOGRAPHER</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Description 1</h2><h2>- Description 2</h2><h2>- Description 3</h2></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>INTERIM SOCIAL MEDIA STAFF</strong></h3><p><strong>JOB DESCRIPTION:</strong></p><blockquote><h2>The Social Media Interim Managers will coordinate, plan, and post social media information on YWAM SF social media sites including Instagram, Twitter, and Facebook. These interim staff will work on a limited basis (5 hours per week) to create and strategize with the Communications Director and Staff what posts need to be going out, and then post at least 4 days of the workweek. Instagram and Facebook Stories will be used for events, teams working with YWAM and more.</h2><h2>RESPONSIBILITIES: <br><br>- Use Airtable to schedule posts.<br><br>- Shoot and edit photographs as needed of volunteers, team participants, DTS participants, mission builders, ministry times and various YWAM events (like community night or fundraisers)<br><br>- Post to YWAM SF social media pages on Twitter, Instagram, and Facebook.Create relevant stories on Instagram leading up to events or posting during Mission Adventure Teams.<br><br>- Follow up on messages on Facebook and Instagram as needed.</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>DATABASE MANAGER</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Description 1</h2><h2>- Description 2</h2><h2>- Description 3</h2></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">LOGISTICS</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>ADMINISTRATIVE ASSISTANT TO DIRECTOR</strong></h3><p><strong>JOB DESCRIPTION:</strong></p><blockquote><h2>- Provides administrative support for the director to ensure effective and efficient workflow</h2><h2>- Identifies the administrative needs of the director and exercises initiative in resolving situations not requiring the director’s attention.</h2><h2>- Anticipates regular and recurring administrative tasks and discusses with the director as needed to plan.</h2><h2>- Develops administrative procedures to run the “office of the director” efficiently.</h2><h2>- Maintains communication with various staff and community with regards to ongoing projects, on behalf of the director, though often responding to a wide range of inquiries independently and reporting to the director as needed.</h2><h2>- Off-site communication: emails/calls with Bay Area staff and other people we are working with on projects/ministry</h2><h2>- Researches, Collects and Reports data</h2><h2>- Maintains records and/or files (digital and hard copies)</h2><h2>- Various projects and problem-solving as requested by the director</h2><h2>- Greets and hosts guests occasionally</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>OFFICE MANAGER</strong></h3><blockquote><h2><strong>Office Manager:</strong> The job description of the  YWAM SF office manager is to organize and coordinate administrative duties and office procedures. Your role is to create and maintain a pleasant work environment, ensuring high levels of organizational effectiveness, and communication. Ultimately, the Office manager should be able to ensure the smooth running of the office and help to improve YWAM’s procedures and day-to-day operation.</h2><h2>RESPONSIBILITIES:</h2><h2>- Ongoing organization of office layout,</h2><h2>- helping to manage shared office space.</h2><h2>- Managing/assigning new mailboxes (staff personal and ministry)</h2><h2>- Office supply order and storage.</h2><h2>- Assist in the onboarding and departure process of new staff/departing staff</h2><h2>- Manage our phone system through Ringcentral</h2><h2>- Regularly update and distribute lists (Staff contact list, emergency contact list)</h2><h2>- Oversee the upkeep of equipment (photo copier, phones, computers, etc.)</h2><h2>- Managing and sorting emails.</h2><h2>- Mail, sort and distribute.</h2><h2>- Greeting and assisting visitors.</h2><h2>- Manage files (Hard copy and electronic)</h2><h2>- IT maintenance</h2><h2>- Special projects for Director/Operations Manager</h2></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>FACILITIES COORDINATOR</strong></h3><blockquote><h2><strong>- Provides oversight to those doing maintenance and the purchase, repair and replacement of all physical equipment·</strong></h2><h2><strong>- Repair, replacement and purchase of Telephones, fire alarms, smoke detectors, computers, office equipment, fire extinguishers, laundry machine, dishwasher, refrigerators, freezers, trash elevator, vans. ·</strong></h2><h2><strong>- Upgrading, maintenance and efficient operations of our Network system.·         I</strong></h2><h2><strong>- nsurances. Negotiate better policies each year. ·</strong></h2><h2><strong>- Oversee the maintenance crew work duty list and ensure that they are attending to what needs to be done.</strong></h2><h2><strong>- Include regular maintenance jobs such as cleaning roofs before rainfall.·</strong></h2><h2><strong>- Oversees renovation work on buildings and coordinates with volunteer work teams.</strong></h2><p></p></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>KITCHEN MANAGER</strong></h3><h2>YWAM SF kitchen manager is responsible for all kitchen functions including food purchasing, preparation and maintenance of quality standards; sanitation and cleanliness; training of YWAMers in cooking, preparation, and sanitation and cleanliness.</h2><h2>Responsibilities…</h2><h2>- Ensure that all food is consistently prepared and served according to standards.</h2><h2>- Stocks and maintains sufficient levels of food products at line stations to assure a smooth service period.</h2><h2>- Portions food products prior to cooking according to standard portion sizes and recipe specifications.</h2><h2>- Maintains a clean and sanitary work station area including tables, shelves, grills, broilers, fryers, pasta cookers, sauté burners, convection oven, flat top range and refrigeration equipment.</h2><h2>- Handles, stores and rotates all products properly.</h2><h2>- Oversee training of new staff, DTS, and interns.</h2><h2>- Prepare all paperwork- receipts (finance office) and schedules (managers meeting) in an organized and timely manner.</h2><h2>- Ensure that all equipment is kept clean and kept in excellent working condition through personal inspection.</h2><h2>- Work with ministry leaders to plan and price menu items. Establish portion sizes and prepare standard recipe cards for all new menu items.</h2><h2>- Oversee the training of kitchen personnel in safe operation of all kitchen equipment and utensils.</h2><h2>- Responsible for training kitchen personnel in cleanliness and sanitation practices.</h2><h2>- Responsible for maintaining appropriate cleaning schedules for kitchen floors, mats, walls, hoods, other equipment and food storage areas.</h2><h2>- Check and maintain proper food holding and refrigeration temperature control points.</h2>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>HOSPITALITY COORDINATOR</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Passion for discipleship of middle schoolers, high schoolers, and college students.</h2><h2>- Energetic</h2><h2>- Justice focused</h2><h2>- Cares about the renewal of the city</h2><h2>- Heart for Hospitality</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>REGISTRAR &amp; ADMIN</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Passion for discipleship of middle schoolers, high schoolers, and college students.</h2><h2>- Energetic</h2><h2>- Justice focused</h2><h2>- Cares about the renewal of the city</h2></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">MINISTRY TEAM MEMBERS</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>WORSHIP LEADER</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Passion for Worship</h2><h2>- Passion for discipleship of middle schoolers, high schoolers, and college students.</h2><h2>- Energetic</h2><h2>- Justice focused</h2><h2>- Cares about the renewal of the city</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>MISSION ADVENTURES/SUMMER OF SERVICE ORGANIZERS</strong></h3><blockquote><h2><strong>Mission Adventures Staff Job Description:-</strong>Is to help lead MA teams and any other team or group that is coming to do outreach here at YWAM San Francisco. Leading outreaches, teaching in MA, giving spiritual guidance and supporting the group leaders while they are doing outreach with us.</h2><h2>Responsibilities:</h2><h2>- Must complete the Perspectives World Missions Class within first two years of staffing with YWAM SF.</h2><h2>- Supporting of the Department Leader and fellow outreach department staff</h2><h2>- Engaging and recruiting potential Youth groups, churches, college groups for outreach either as a MA group or outside of MA season. This may be done by phone calls, emails, personal visit of churches/youth groups in San Francisco or the bay area as well as tabling at conferences.</h2><h2>- Oversight and facilitating visiting teams, hot chocolate ministry as well as the kitchen, 357 basement and 369 basement facilities when teams are present</h2><h2>-During off season plugging into local volunteer opportunities as well as different base ministries. MA registrar.</h2><h2>- Staff are required to attend weekly staff meetings.</h2><p></p></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>DROP-IN CENTER &amp; STREET TEAM STAFF</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Desire to serve those who are on the margins of society</h2><h2>- Ability to work under high-stress situations</h2><h2>- Creates a welcoming and hospitable environment for those who enter in the Ellis Room</h2><h2>- Ability to network with other agency and agency workers</h2><h2>- Intuitive in finding needed services for clients</h2><h2>- Willing to work beyond the 9-5 hours in crises management</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>360 STAFF</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Previous experience in working with discipleship based programs</h2><h2>- Desire to work with the unhoused, sheltered and transitional housed population</h2><h2>- Basic understanding of substance abuse and its effects on community and a willingness for continued training and study</h2></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>RESTORATION INITIATIVE ADMIN</strong></h3><p><strong>QUALIFICATIONS:</strong></p><blockquote><h2>- Ability to organize and create systems that track and serve clients</h2><h2>- Willingness to work and fill in gaps in the drop-in center</h2><h2>- Communicating with volunteers and donors.</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">TRAINING STAFF</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>DTS SCHOOL LEADER</strong></h3><blockquote><h2><strong>DTS School Leader Job Description -</strong> Is the spiritual covering for the students and staff in the school, training the staff, connecting with the speakers, the classroom environment, curriculum development, coordination with the base, and day to day workings and flow of the school. Making sure the school fits the criteria and all the required program elements of the school. The school leader works with the (DTS) Training Director(s) in pre-planning of the school in the following areas:</h2><h2><strong>RESPONSIBILITIES:</strong></h2><h2>- Must meet UofN qualifications and must uphold UofN Requirements (as outlined in the DTS Centre) for the school.</h2><h2>- Submits the school's preliminary weekly schedule and calendar to the (DTS) Training Director three months prior to start of the school. The final schedule must be submitted one month before the start of the DTS.</h2><h2>- Submits (if any) the school theme to the (DTS) Training Director.Submits school curriculum to the (DTS) Training Director.</h2><h2>- Submits possible outreach locations to the (DTS) Training Director. If outreach locations differ from those that we have adopted as YWAM SF, final approval is given by the Council.</h2><h2>- Submits finalized speaker list and discuss with (DTS) Training Director one month prior to start of the school.</h2><h2>- The DTS Training Director has the final authority to approve, deny, and/or revise the school's speaker list if needed. (This will not be done without an open discussion with School Leader and they will be given ample notice from the Training Director before any changes are made).</h2><h2>- Coordinates training of school staff with the (DTS) Training Director (depends on School Leader experience).</h2><h2>- Coordinates with the base for weekly activities such as: Worship, Work Duties, Ministry Schedules, and anything else that interacts with the base.</h2><h2>- Sits and discusses with the (DTS) Training Director (one month before the school starts) the overall and weekly budget to understand the Lecture/Outreach budget for DTS.</h2></blockquote>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3><strong>DTS SCHOOL STAFF</strong></h3><blockquote><h2>DTS Staff Job Description: Is to help provide the spiritual covering for the students in the school, connecting with the students, the classroom environment, curriculum development and implementation, coordination with the school leader, the base, and helping with the day to day workings and flow of the school. The DTS school staff works with fellow DTS staff and the DTS School Leader in pre-planning and execution of the school. Some areas of responsibility include but are not limited to:</h2><h2>Responsibilities<strong>:</strong></h2><h2>- Must follow UofN qualifications and must uphold UofN Requirements (as outlined in the DTS Centre) for the school.</h2><h2>- Must complete the Perspectives World Missions Class within first two years of staffing with YWAM SF.</h2><h2>- Supporting of the School Leader(s) and fellow DTS staff.</h2><h2>- Engaging and recruiting potential students for upcoming DTS’s. This may be done with/by visiting teams, local churches, etc..</h2><h2>- Oversight and facilitating of weekly activities inside and outside of the DTS season. Some examples may include: DTS Registrar, DTS Staff Meetings, Prayer/Intercession, Worship, Work duties, etc. This may also include giving an orientation or introduction to visiting team or our existing DTS students.</h2><h2>-Engaged in and interactive in class and/or ministry times with speakers and students</h2><p></p></blockquote>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">CONTACT FOR MORE INFORMATION</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "map",
+         "lat": 37.7846645,
+         "lng": -122.41212619999999,
+         "zoom": 12,
+         "title": "YWAM San Francisco",
+         "address": "357 Ellis Street, San Francisco, CA, 94102",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p>NOTE: PLEASE USE JOB TITLE AS SUBJECT LINE</p>"
+        },
+        {
+         "t": "form",
+         "name": "New Form",
+         "fields": [
+          {
+           "type": "name",
+           "label": "Name",
+           "required": true
+          },
+          {
+           "type": "email",
+           "label": "Email",
+           "required": true
+          },
+          {
+           "type": "text",
+           "label": "Subject",
+           "required": true
+          },
+          {
+           "type": "textarea",
+           "label": "Message",
+           "required": true
+          }
+         ],
+         "button": "Submit",
+         "thanks": "Thank you!"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

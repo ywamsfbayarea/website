@@ -1,0 +1,141 @@
+{
+ "path": "/sports/",
+ "title": "Sports",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/john-branch-iv-gok7-pch12s-unsplash-262d11.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 1,
+       "items": []
+      },
+      {
+       "span": 10,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">Sports</h1>"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/victor-freitas-wvdydxdzkhs-unsplash-7bcdbe.jpg",
+         "alt": "",
+         "w": 1666,
+         "h": 1666
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Body Building</h3><h2>Omed, Fremont</h2><p>Qawi Barbell is nestled in a residential area of Fremont that provides specialized body building coaching and training but also reaches out to the spiritual needs of those coming for the training.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/east-bay/omed",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/joshua-rodriguez-tu2c7sxhhvu-unsplash-79ccc2.jpg",
+         "alt": "",
+         "w": 2499,
+         "h": 2499
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Basketball</h3><h2>Better Bayview, San Francisco</h2><p>Basketball coaching and competitions are a great way in this neighborhood to reach out to the local youth. YWAM in this neighborhood has helped to run basketball gatherings on a weekly basis that has gotten our team involved in the lives of young people, their challenges and opportunities and opened doors to share God’s love with them.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/san-francisco/bayview",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/william-bout-cvbac5d2edo-unsplash-d981b4.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 2500
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Skateboarding</h3><h2>San Francisco</h2><p>With over 40 hills in San Francisco the whole city is a skatepark! Skaters are a community with a passion to skate but often get involved in addictive lifestyles.  Do you want to reach skateboarders? Get in touch with us.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Contact us",
+         "url": "mailto:tim@ywamsanfrancisico.org?subject=SF%20Skateboarding&body=I'm%20instereting%20to%20reach%20skateboarders.",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

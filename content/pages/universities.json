@@ -1,0 +1,141 @@
+{
+ "path": "/universities/",
+ "title": "Universities",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/paolo-nicolello-8l1ifxfutvs-unsplash-78f275.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 1,
+       "items": []
+      },
+      {
+       "span": 10,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">Universities</h1>"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/shubham-sharan-z-fq3wbvfmu-unsplash-12437c.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 1875
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>UC Berkeley</h3><h2>UDTS, BErkley/El Cerrito</h2><p>With more than 40,000 students and an Asian student population of 40% UC Berkeley is a place of world influence. UC Berkeley has always been a radical progressive voice to the world. Join us as we looking for pioneers that want to help us start a University Discipleship Training House. Students can live together building rhythms of prayer, fellowship and spirituality in a one year residential program while they go through their studies.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/east-bay/berkeley",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/davide-cantelli-e3uy4k7ooyk-unsplash-af86a0.jpg",
+         "alt": "",
+         "w": 1668,
+         "h": 1668
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Stanford University</h3><p>UDTS, Palo Alto</p><p>This is a location that we’ve had on our radar for years. With almost 17,000 students with goals to change the world, we’re praying that they would also see people impacting the world for God’s Kingdom too!</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/south-bay/stanford",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/jodyhongfilms-gbgp6iy16lc-unsplash-ee2ddb.jpg",
+         "alt": "",
+         "w": 2499,
+         "h": 2499
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Las Positas College</h3><h2>FullHouse, Livermore</h2><p>UDTS is a year-long study for Korean students and Korean American college students in the United States. Its purpose is for the students to find their giftings to help them fulfill their full calling as a disciple of Jesus Christ. You will be able to practice English while developing yourself and impacting your campus!</p><h2 class=\"ta-right\"><strong>Language</strong> : Korean, English</h2>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "http://ywamfullhouse.org/",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

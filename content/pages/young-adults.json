@@ -1,0 +1,134 @@
+{
+ "path": "/young-adults/",
+ "title": "Young Adults",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/naassom-azevedo-q-sei-tqslc-unsplash-83f54c.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">Young Adults</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/2-2-51704c.png",
+         "alt": "",
+         "w": 433,
+         "h": 433
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Santa Cruz Discipleship Training School</h3><h2>santa cruz, ca</h2><p>The Santa Cruz Discipleship Training School is a 6 month intensive program designed to help you grow in your relationship with the living God, and learn how to demonstrate His love to the world.</p><h2 class=\"ta-right\"><strong>Language</strong> : English</h2>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "https://ywamsantacruz.com/",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 5,
+           "items": [
+            {
+             "t": "button",
+             "text": "Apply Now",
+             "url": "https://ywamsantacruz.com/apply/",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/alexis-brown-xv7k95vofa-unsplash-0b36f8.jpg",
+         "alt": "",
+         "w": 1667,
+         "h": 1667
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>San Francisco Discipleship Training School</h3><h2>San Francisco, ca</h2><p>The DTS is a six month journey in the Tenderloin neighborhood in the heart of San Francisco. This vibrant neighborhood is filled with a variety of people groups, individuals and families that are unreached with the gospel. The experience of discipleship through classroom, small groups and life in this place exposes you daily to the nations, and teaches you how to reach out and pursue justice for the lost.</p><h2 class=\"ta-right\"><strong>ACCREDITED THROUGH THE UNIVERSITY OF THE NATIONS</strong></h2>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "https://www.ywamsanfrancisco.org/dts",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 5,
+           "items": [
+            {
+             "t": "button",
+             "text": "Apply Now",
+             "url": "https://www.tfaforms.com/4827504",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

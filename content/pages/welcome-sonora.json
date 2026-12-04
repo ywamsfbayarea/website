@@ -1,0 +1,690 @@
+{
+ "path": "/welcome-sonora/",
+ "title": "YWAMSFBAYAREA.ORG",
+ "description": "",
+ "type": "index",
+ "sections": [
+  {
+   "id": "feature",
+   "background": {
+    "src": "uploads/patrick-tomasso-tn7fjdtau40-unsplash-8e790a.jpg"
+   },
+   "items": [
+    {
+     "t": "image",
+     "src": "uploads/ywam-bay-area-white-a56eb8.png",
+     "alt": "",
+     "w": 643,
+     "h": 203
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\">Join a Life-Changing Mission Experience in the San Francisco Bay Area</h2>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": []
+          },
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "/discipleship",
+             "size": "small",
+             "align": "right"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Donate here",
+             "url": "/donate",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 3,
+           "items": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brands",
+   "items": [
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h2>our mission</h2><h1 class=\"ta-center\">Engaging the Bay Area with a Loving God</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 11,
+       "items": [
+        {
+         "t": "line"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam1-72fe63.png",
+         "alt": "",
+         "w": 420,
+         "h": 420,
+         "link": "/peoples"
+        },
+        {
+         "t": "line"
+        },
+        {
+         "t": "text",
+         "html": "<h2><a href=\"/peoples\">People</a></h2><p>The Bay area is a kaleidoscope of ethnicities and cultures. Japanese, Brazilian, Vietnamese, Russian, Mexican, Thai, Native American, Punjabi, Indonesian and more form unique neighborhoods, restaurants and cultural entities throughout the Bay Area. The nations are at our doorstop and we are given a unique opportunity to share the love of Jesus with these unreached people groups.</p>"
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 4,
+           "items": [
+            {
+             "t": "image",
+             "src": "uploads/ywam2-e70ac8.png",
+             "alt": "",
+             "w": 420,
+             "h": 420,
+             "link": "/places"
+            },
+            {
+             "t": "line"
+            },
+            {
+             "t": "text",
+             "html": "<h2><a href=\"/places\">Places</a></h2><p>Not only is the Bay Area composed of 9 counties, 101 cities, and 7,000 square miles it is further divided into a myriad of neighborhoods with specific and varied needs and interests.</p><p>Our ministries seek to bring the love of Christ in a relevant and concrete way to each community.</p>"
+            }
+           ]
+          },
+          {
+           "span": 4,
+           "items": [
+            {
+             "t": "image",
+             "src": "uploads/ywam3-03dd8d.png",
+             "alt": "",
+             "w": 420,
+             "h": 420,
+             "link": "/passions"
+            },
+            {
+             "t": "line"
+            },
+            {
+             "t": "text",
+             "html": "<h2><a href=\"/passions\">passions</a></h2><p>Whether your heart is combatting human trafficking, working in suicide prevention, tackling the world of drug and alcohol abuse, or pursuing the end of poverty and hunger, all are found here in the Bay Area.</p><p>We seek to engage activists in the areas of arts, education, media, and social justice to bring about powerful transformation in the Bay.</p>"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "divider-2",
+   "background": {
+    "src": "uploads/36558242-1835543879840800-5821870342011879424-o-4783d0.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "workshops-demos",
+   "items": [
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 5,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>ABOUT US</h2><h1>OUR VISION</h1>"
+        }
+       ]
+      },
+      {
+       "span": 7,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\">Youth With a Mission San Francisco Bay Area is a diverse family of ministries who seek to engage the cities of the Bay Area with a loving God. <br></p><p class=\"ta-center\">Our work focuses on the people, places and passions that are present in the Bay Area.</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 7,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/sid-verma-bttaoeyx8ti-unsplash-8d7796.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 1403
+        },
+        {
+         "t": "text",
+         "html": "<h2>From the refreshing Beaches of our California Coast…</h2>"
+        }
+       ]
+      },
+      {
+       "span": 5,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/amogh-manjunath-hksflo1t8ia-unsplash-007888.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 2500
+        },
+        {
+         "t": "text",
+         "html": "<h2>to OUR Various urban landscapes.</h2>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/sebastien-gabriel-xorffupufeu-unsplash-6010d9.jpg",
+         "alt": "",
+         "w": 1562,
+         "h": 1562
+        },
+        {
+         "t": "text",
+         "html": "<h2>from the rolling vineyards…</h2>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/victoria-palacios-dfo06-dqxpa-unsplash-eb5668.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 2500
+        },
+        {
+         "t": "text",
+         "html": "<h2>and the giant redwoods..</h2>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/image-asset-375aaf.jpeg",
+         "alt": "",
+         "w": 1667,
+         "h": 1667
+        },
+        {
+         "t": "text",
+         "html": "<h2>to the innovative tech industry.</h2>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\">ThIS IS our home!</h2>"
+    },
+    {
+     "t": "line"
+    }
+   ]
+  },
+  {
+   "id": "divider",
+   "background": {
+    "src": "uploads/41489483-1942950352433485-9049978511988621312-o-cde31d.jpg"
+   },
+   "items": [
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "quote",
+     "html": "We’re not just co-laborers, <br>",
+     "source": ""
+    }
+   ]
+  },
+  {
+   "id": "quote",
+   "background": {
+    "src": "uploads/bay-area-staff-9ad7e2.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "new-page-1",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 1,
+       "items": []
+      },
+      {
+       "span": 10,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">Get Involved!</h1>"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam5-812fbb.png",
+         "alt": "",
+         "w": 420,
+         "h": 420,
+         "link": "/discipleship"
+        },
+        {
+         "t": "line"
+        },
+        {
+         "t": "text",
+         "html": "<h2><a href=\"/discipleship\">DO A Discipleship Training School (DTS)</a></h2><p>The DTS is not only a gateway into working with YWAM, it also offers a season to understand God more deeply, live more like Jesus and identify your unique gifts and purpose. In the Bay Area, we have the traditional 6-month DTS and the year-long DTS, all designed to help you. Learn more about our DTSes and find one that fits you!</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/discipleship",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam4-76da17.png",
+         "alt": "",
+         "w": 420,
+         "h": 420,
+         "link": "/staff-opportunities"
+        },
+        {
+         "t": "line"
+        },
+        {
+         "t": "text",
+         "html": "<h2><a href=\"/staff-opportunities\">STAFF OPPORTUNITIES</a></h2><p>In whatever way you want to serve God, you can most likely do it in within YWAM. We value diversity, creativity, passions, and calling.</p><p>Here in the Bay Area, there are many opportunities to use your giftings and skill to do meaningful work that directly impacts the community for God’s Kingdom.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/staff-opportunities",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam6-dddf2a.png",
+         "alt": "",
+         "w": 420,
+         "h": 420,
+         "link": "/pioneering-opportunities"
+        },
+        {
+         "t": "line"
+        },
+        {
+         "t": "text",
+         "html": "<h2><a href=\"/pioneering-opportunities\">pioneering</a></h2><p>With the millions of people in the Bay Area, we know there is so much on God’s heart in loving those in our midst. We have lots of room to grow and we desire to see more expressions of ministry throughout the Bay. We are always looking to expand our family.</p><p>Are you meant to be here?</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/pioneering-opportunities",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new-page-2",
+   "background": {
+    "src": "uploads/aniket-deole-hwk1zd0oxuu-unsplash-da3fef.jpg"
+   },
+   "items": [
+    {
+     "t": "text",
+     "html": "<p></p>"
+    }
+   ]
+  },
+  {
+   "id": "new-page-3",
+   "items": [
+    {
+     "t": "button",
+     "text": "DONATE NOW",
+     "url": "/donate",
+     "size": "medium",
+     "align": "center"
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\"><em>Per IRS guidelines all contributions to Youth With A Mission San Francisco (Bay Area) are income tax deductible and made with the understanding that Youth With A Mission San Francisco (Bay Area) has complete discretion and control over the use of all donated funds.</em></p><p class=\"ta-center\"><em>We are thrilled to share that we have been financially accredited by national financial accountability organizations, the</em><a href=\"https://www.ywamsanfrancisco.org/s/Youth-With-A-Mission-San-Francisco.pdf\" target=\"_blank\" rel=\"noopener\"><em>Evangelical Council for Financial Accountability (ECFA)</em></a><em>and</em><a href=\"https://www.ywamsanfrancisco.org/s/Financial-Accreditation-Letter.pdf\" target=\"_blank\" rel=\"noopener\"><em>GuideStar</em></a><em>.</em></p><p class=\"ta-center\"><em>﻿</em></p><p class=\"ta-center\"><em>Please note: tax receipts are issued only for residents of the United States. Youth With A Mission San Francisco is a</em>501c3 Nonprofit Organization. Our TAX ID is #94-3218675</p>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": []
+      },
+      {
+       "span": 2,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ecfa-crop-240d7d.png",
+         "alt": "",
+         "w": 652,
+         "h": 652,
+         "link": "https://www.ecfa.org/MemberProfile.aspx?ID=44830"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 2,
+           "items": [
+            {
+             "t": "image",
+             "src": "uploads/guidestarseals-gold-med-801f4f.png",
+             "alt": "",
+             "w": 450,
+             "h": 450,
+             "link": "https://www.guidestar.org/profile/94-3218675"
+            }
+           ]
+          },
+          {
+           "span": 2,
+           "items": [
+            {
+             "t": "image",
+             "src": "uploads/seal2-58ea66.jpg",
+             "alt": "",
+             "w": 338,
+             "h": 338,
+             "link": "https://app.candid.org/profile/8419074/youth-with-a-mission-san-francisco-94-3218675"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new-page-4",
+   "background": {
+    "src": "uploads/jeremiah-higgins-6b9rqgi-w1s-unsplash-502697.jpg"
+   },
+   "items": [
+    {
+     "t": "text",
+     "html": "<p></p>"
+    }
+   ]
+  },
+  {
+   "id": "location",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>Location</h2><h1>The San Francisco Bay Area</h1>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 9,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>The San Francisco Bay Area is the region in Northern California spanning the city of San Francisco and surrounding counties. With the 101 cities surrounding the Bay, each one has its own character and charm.</h3>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "quote",
+     "html": "The Bay Area is so beautiful, I hesitate to preach about heaven while I’m here.",
+     "source": "— Billy Graham"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3 class=\"ta-right\">For those of us who live here, the sight of the beach, cable cars, rolling hills, palm trees, skyscrapers, or the meting pot of nations at our doorstep inject life into our day to day. Whether we see the iconic Golden Gate Bridge or the beauty of a warm smile, we love our region and hope you do too!</h3>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">YWAM San Francisco Bay Area is a family of ministries connected through vision and relationship with a focus on collaboration, communication, prayer and worship. Its a wonderful family to be a part of!</h3>"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "map",
+     "lat": 37.6909682,
+     "lng": -122.31075169999997,
+     "zoom": 10,
+     "title": "",
+     "address": "San Francisco Bay",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\"><strong>YWAM SAN FRANCISCO BAY AREA</strong> IS A NON-PROFIT ORGANIZATION COMPRISED OF A FAMILY OF MINISTRIES THAT SEEK TO ENGAGE THE CITIES OF THE BAY AREA WITH A LOVING GOD IN UNIQUE, RELEVANT AND CREATIVE WAYS.</p>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": []
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam-international-d77b68.png",
+         "alt": "",
+         "w": 2500,
+         "h": 655,
+         "link": "http://ywam.org/"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">WE ARE A PART OF <a href=\"http://ywam.org/\" target=\"_blank\" rel=\"noopener\"><strong>YWAM INTERNATIONAL</strong></a>.</p>"
+    }
+   ]
+  }
+ ]
+}

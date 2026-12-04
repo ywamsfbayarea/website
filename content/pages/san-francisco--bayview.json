@@ -1,0 +1,78 @@
+{
+ "path": "/san-francisco/bayview/",
+ "title": "Better Bayview (Bayview/Hunters Point)",
+ "description": "A MINISTRY TO YOUNG PEOPLE IN BAYVIEW",
+ "type": "post",
+ "heading": "Better Bayview (Bayview/Hunters Point)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "image",
+     "src": "uploads/image-asset-a2de0e.jpeg",
+     "alt": "",
+     "w": 2500,
+     "h": 1763
+    },
+    {
+     "t": "text",
+     "html": "<h2>OUR MISSION</h2><h3>Working together for an outstanding neighborhood.</h3><p>Bayview Hunter’s Point is a multi-racial neighborhood with a high population of at-risk youth. ‘BetterBayview’ seeks to establish an incarnational ministry in this neighborhood. We are committed to being involved in community life, building bridges of trust, and discipling young people and their families in different areas of life. We are looking to partner with other organizations and churches, helping to develop the community in a place where people want to live.</p>"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h2>CONTACT US</h2>"
+    },
+    {
+     "t": "form",
+     "name": "Contact Form",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "map",
+     "lat": 37.7351089,
+     "lng": -122.3901343,
+     "zoom": 14,
+     "title": "Bayview opera house",
+     "address": "4705 3rd Street, San Francisco, CA, 94124",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

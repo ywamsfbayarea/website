@@ -1,0 +1,125 @@
+{
+ "path": "/passions/",
+ "title": "Passions",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">Passions</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/henrik-donnestad-mdmwzbpq5lc-unsplash-6c788c.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2500,
+         "h": 2500,
+         "link": "/the-arts",
+         "caption": "<p>The Arts</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/priscilla-du-preez-x4szoodtliq-unsplash-e3f914.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2499,
+         "h": 2499,
+         "link": "/discipleship",
+         "caption": "<p>Training</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/juri-gianfrancesco-rtfs5bqrxzk-unsplash-42fa05.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2321,
+         "h": 2321,
+         "link": "/friendship",
+         "caption": "<p>Friendship</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/niu-niu-5hzotv-fslw-unsplash-38d0b0.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1666,
+         "h": 1666,
+         "link": "/social-justice",
+         "caption": "<p>Social Justice</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/stephen-baker-qax5ylx-lko-unsplash-f67786.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2499,
+         "h": 2499,
+         "link": "/sports",
+         "caption": "<p>Sports</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/element5-digital-jcimcopfhig-unsplash-064831.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1656,
+         "h": 1656,
+         "link": "/universities",
+         "caption": "<p>Universities</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": []
+      },
+      {
+       "span": 3,
+       "items": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "path": "/steve-binnquist/",
+ "title": "BIO-Steve",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">BIOGRAPHY</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/img-5616-295f2f.jpg",
+         "alt": "",
+         "w": 2048,
+         "h": 2048
+        },
+        {
+         "t": "spacer",
+         "size": 1
+        },
+        {
+         "t": "button",
+         "text": "CONTACT",
+         "url": "mailto:steve@ywamsanfrancisco.org?subject=Teaching%20Inquiry%20from%20YWAM%20Bay%20Area%20Website",
+         "size": "medium",
+         "align": "center"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>STEVE BINNQUIST</h3><p>Steve has been living and working/ministering full time with YWAM in San Francisco since 2004. He met his wife Kayla there and they have been married for 5+ years and have two children; Oliver and Maggie. While serving in San Francisco, he has predominately worked with Discipleship Training Schools equipping and releasing missionaries into full-time ministry and in 2016, transitioned into leading Restoration Initiatives which focuses on restoring, empowering, and serving the homeless and destitute in the Tenderloin neighborhood of San Francisco.</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

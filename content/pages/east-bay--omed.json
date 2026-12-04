@@ -1,0 +1,85 @@
+{
+ "path": "/east-bay/omed/",
+ "title": "Omed (Fremont)",
+ "description": "WORKING WITH THE MUSLIM COMMUNITY IN THE BAY AREA",
+ "type": "post",
+ "heading": "Omed (Fremont)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/eiliv-sonas-aceron-bc0ge-ei8eu-unsplash-b0a4d7.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 3750
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>LOCATED: Fremont &amp; San Jose</h3><p></p><h2>OUR MISSION</h2><h3>Reaching the Unreached in the San Francisco Bay area.</h3><p></p><p>There are more than 60,000 Afghans in the San Francisco Bay Area, and the number is growing every day. ‘Omed’ means hope in Dari and Pashto, the two major languages in Afghanistan, a country which is 99.9% Muslim. We desire to bring hope to the lost, broken and hurting Afghans in the Bay Area. We also have this same passion for the Muslims of this area. That all would have an opportunity to know and experience the Love of Christ in their lives.</p><p>We find that many are facing poverty, mental illness, broken families, and religiosity without relationship. God has given us the vision to see a disciple-making movement among Afghans and other Muslim communities. Our desire is to see men and women following Isa al Masih, “Jesus the Messiah!” with all their hearts while remaining a part of their culture and community. As Muslims come to faith in Christ, we are excited to see them become a living witness back to their own communities. We are also working to equip the body of Christ to do the same.</p><p></p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h2>CONTACT US</h2>"
+    },
+    {
+     "t": "form",
+     "name": "CONTACT US",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    },
+    {
+     "t": "map",
+     "lat": 37.5485396,
+     "lng": -121.988583,
+     "zoom": 12,
+     "title": "",
+     "address": "Fremont, CA",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

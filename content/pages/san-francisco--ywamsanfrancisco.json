@@ -1,0 +1,46 @@
+{
+ "path": "/san-francisco/ywamsanfrancisco/",
+ "title": "YWAM San Francisco (Tenderloin Neighborhood)",
+ "description": "REACHING THE TENDERLOIN COMMUNITY",
+ "type": "post",
+ "heading": "YWAM San Francisco (Tenderloin Neighborhood)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h2>our vision.</h2><p>We envision a Tenderloin where neighbors and the neighborhood are renewed, and where the Church is mobilized to share the love of Christ.</p><h2><br>our Mission</h2><p>Rooted in the way of Jesus, we seek to restore lives, form whole persons, and equip believers to be a compassionate and courageous presence in the world. <em>Presence that restores.</em></p><h2>our values</h2>"
+    },
+    {
+     "t": "code",
+     "html": "<style>\n.ywam-values{display:grid;grid-template-columns:1fr 1fr;gap:2em 3em;margin:0.5em 0 1.5em}\n.ywam-values h4{margin:0 0 .6em;font-weight:700;letter-spacing:.05em;text-transform:uppercase}\n.ywam-values p{margin:0 0 .6em}\n@media (max-width:640px){.ywam-values{grid-template-columns:1fr}}\n</style>\n<div class=\"ywam-values\">\n<div>\n<h4>Love of God</h4>\n<p>We draw life from Jesus through worship, Scripture, prayer, and healthy relationships.</p>\n<p><em>We stay rooted in God.</em></p>\n</div>\n<div>\n<h4>Love of Neighbor</h4>\n<p>We show up with our neighbors through listening, welcome, and shared life.</p>\n<p><em>We practice compassionate presence.</em></p>\n</div>\n<div>\n<h4>Humility in Action</h4>\n<p>We serve with joy and embrace every task as sacred.</p>\n<p><em>We look first to the interests of others.</em></p>\n</div>\n<div>\n<h4>Formation That Multiplies</h4>\n<p>We grow as followers of Jesus and help others grow too.</p>\n<p><em>We are disciples forming disciples.</em></p>\n</div>\n</div>"
+    },
+    {
+     "t": "button",
+     "text": "Learn more",
+     "url": "https://www.ywamsanfrancisco.org",
+     "size": "small",
+     "align": "center"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "map",
+     "lat": 37.7846672,
+     "lng": -122.4120835,
+     "zoom": 12,
+     "title": "YWAM San Francisco",
+     "address": "357 Ellis Street, San Francisco, CA, 94102",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "path": "/north-bay/sausalito/",
+ "title": "Sausalito",
+ "description": "COME PIONEER A MINISTRY TO ARTISTIC COMMUNITY OF SAUSALITO!",
+ "type": "post",
+ "heading": "Sausalito",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "image",
+     "src": "uploads/joseph-barrientos-ji-g7bu1mom-unsplash-24a7de.jpg",
+     "alt": "",
+     "w": 2500,
+     "h": 1667
+    },
+    {
+     "t": "text",
+     "html": "<p>This beautiful location is full of artists of all kinds. It’s one of the more affluent communities in the Bay Area with its houseboat enclaves and Golden Gate views. Who wouldn’t want to live in this gorgeous community? Is it you? Join us in prayer that we would see something pioneered here and please contact us if you are interested in this.</p>"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<p>CONTACT US</p>"
+    },
+    {
+     "t": "form",
+     "name": "Contact US",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    },
+    {
+     "t": "map",
+     "lat": 37.8590937,
+     "lng": -122.4852507,
+     "zoom": 12,
+     "title": "",
+     "address": "Sausalito, CA",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

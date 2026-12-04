@@ -1,0 +1,94 @@
+{
+ "path": "/east-bay/berkeley/",
+ "title": "Berkeley",
+ "description": "COME PIONEER A MINISTRY TO THE UNIVERSITY OF CALIFORNIA AT BERKELEY STUDENTS",
+ "type": "post",
+ "heading": "Berkeley",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 7,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/davide-cantelli-e3uy4k7ooyk-unsplash-3581d5.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 1668
+        }
+       ]
+      },
+      {
+       "span": 0,
+       "items": []
+      },
+      {
+       "span": 5,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p>We have been PRAYING for this to happen for years! Are you interested in starting a ministry to Berkeley University students? Maybe running a University Discipleship Training School (UCDTS)? Please contact us if you are interested in this. We currently have a small team working with graduate students but wanting to be support to a leader and team that would start a University Discipleship Training School.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Contact Us",
+         "url": "mailto:jscquake@yahoo.com",
+         "size": "small",
+         "align": "center",
+         "float": "left",
+         "span": 2
+        },
+        {
+         "t": "text",
+         "html": "<p><br></p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "form",
+     "name": "Contact us",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    },
+    {
+     "t": "map",
+     "lat": 37.8718992,
+     "lng": -122.25853990000002,
+     "zoom": 12,
+     "title": "UC Berkeley",
+     "address": "",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

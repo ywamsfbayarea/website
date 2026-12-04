@@ -1,0 +1,153 @@
+{
+ "path": "/facebook-links/",
+ "title": "Facebook Links",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/fb-header-afb4fa.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": []
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2><a href=\"https://www.facebook.com/hashtag/ywambayarea?epa=HASHTAG&amp;source=feed_text\" target=\"_blank\" rel=\"noopener\">#YWAMBayArea</a></h2>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2><a href=\"https://www.facebook.com/hashtag/ywambayareafamily\" target=\"_blank\" rel=\"noopener\">#YWAMBayAreaFamily</a></h2>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-08-15-at-8-46-14-am-769f8b.jpg",
+         "alt": "",
+         "w": 182,
+         "h": 182,
+         "link": "https://www.facebook.com/ywamsanfrancisco/",
+         "caption": "<p>YWAM San Francisco, TTOC</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-09-24-at-1-27-34-pm-60f817.jpg",
+         "alt": "",
+         "w": 165,
+         "h": 165,
+         "link": "https://www.facebook.com/becausejusticematters/",
+         "caption": "<p>Because Justice Matters, San Francisco</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-08-15-at-9-27-48-am-977a96.jpg",
+         "alt": "",
+         "w": 182,
+         "h": 182,
+         "link": "https://www.facebook.com/YouthWithAMission/",
+         "caption": "<p>YWAM International</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-08-15-at-9-26-27-am-c8e155.jpg",
+         "alt": "",
+         "w": 183,
+         "h": 183,
+         "link": "https://www.facebook.com/ywamFrontierMissions/",
+         "caption": "<p>YWAM Frontier Missions</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam-santacruz-c3f94c.jpg",
+         "alt": "",
+         "w": 150,
+         "h": 150,
+         "link": "https://www.facebook.com/profile.php?id=100077177723379",
+         "caption": "<p>YWAM Santa Cruz</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam-santarosa-e77f84.jpg",
+         "alt": "",
+         "w": 150,
+         "h": 150,
+         "link": "https://www.facebook.com/ywamsantarosa"
+        }
+       ]
+      },
+      {
+       "span": 0,
+       "items": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

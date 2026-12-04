@@ -1,0 +1,57 @@
+name: Build site
+
+# Runs on every change to the site (including edits saved from the admin page, which commit to content/),
+# and can be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'assets/**', 'admin/**', 'build.py', 'tools/check_links.py', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==10.4.0
+      - name: Reuse resized photos from earlier runs
+        uses: actions/cache@v4
+        with:
+          path: _cache
+          key: photos-${{ hashFiles('content/uploads/**') }}
+          restore-keys: photos-
+      - name: Build
+        run: python3 build.py
+        env:
+          SITE_URL: https://ywamsfbayarea.org
+          # Before the domain moves the site is at ywamsfbayarea.github.io/website/: repo variables
+          # SITE_BASE=/website/ and INDEXING=0. Delete both variables at launch (docs/LAUNCH.md step 6).
+          BASE: ${{ vars.SITE_BASE || '/' }}
+          INDEXING: ${{ vars.INDEXING || '1' }}
+      - name: Check links
+        run: BASE="${{ vars.SITE_BASE || '/' }}" python3 tools/check_links.py || echo "::warning::Some links point to pages that don't exist (see the log above)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

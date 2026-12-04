@@ -1,0 +1,68 @@
+{
+ "path": "/julia-pferderhit/",
+ "title": "BIO-Julia",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">BIOGRAPHY</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/img-6383-b66db0.jpg",
+         "alt": "",
+         "w": 427,
+         "h": 320
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 1,
+           "items": []
+          },
+          {
+           "span": 5,
+           "items": [
+            {
+             "t": "text",
+             "html": "<p>Julia also specializes in Leading Jesus-Centered Healing and Recovery Groups for:</p><ul><li><p>Domestic Violence</p></li><li><p>Abuse Recovery</p></li><li><p>Forgiveness</p></li></ul>"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "button",
+         "text": "CONTACT",
+         "url": "mailto:Julia@becausejusticematters.org?subject=Teaching%20Inquiry%20from%20YWAM%20Bay%20Area%20Website",
+         "size": "medium",
+         "align": "center"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>JULIA PFERDERHIT</h3><p>Julia is a pastor and licensed psychotherapist who teaches and speaks on diverse topics related to community, healing, understanding trauma and hurt, Women, healing Shame, and healing and restoration of identity. She helps individuals, support groups and churches identify, understand and respond to Domestic Violence, Sexual Assault and Abuse. She also teaches on and has written Soul Free, a group or individual workbook outlining a self-honoring, honest process of Forgiving and Forgiveness.</p><p>Other Subjects Julia Speaks on:</p><ul><li><p>Understanding and Responding to Abuse in the Church, Family and Community</p></li><li><p>Soul Free: A Self-Honoring, Honest Process of Forgiving</p></li><li><p>Understanding the Power and Effects of Trauma</p></li><li><p>Healing Prayer in Real Life</p></li><li><p>Integrating Healing Prayer in Pastoral and Counseling Ministry</p></li><li><p>The Unique Needs of Women</p></li><li><p>Healing Shame and Restoring Identity</p></li><li><p>Creating a Safe Space in Your Church to Support and Heal Victims of Sexual Assault</p></li><li><p>Broken Hearts, Broken Parts: Healing from Deep Wounds</p></li><li><p>Creating a Culture of Honor in Your Church, Ministry and Life</p></li><li><p>\"Something's Gotta Change:\" Strategies for Creating Change in Real Life</p></li><li><p>\"Taking it Apart and Putting it Back Together:\" Deconstructing Old Beliefs and Finding New Faith</p></li></ul>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

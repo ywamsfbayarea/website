@@ -1,0 +1,39 @@
+{
+ "path": "/san-francisco/",
+ "title": "San Francisco",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Better Bayview (Bayview/Hunters Point)",
+   "url": "/san-francisco/bayview",
+   "image": "uploads/serge-kutuzov-fpy-fundok-unsplash-98a9fe.jpg",
+   "excerpt": "<p>A MINISTRY TO YOUNG PEOPLE IN BAYVIEW</p>"
+  },
+  {
+   "title": "Love Your Neighbor (North Beach)",
+   "url": "/san-francisco/love-your-neighbor-north-beach",
+   "image": "uploads/sasha-stories-ikpc4bzilco-unsplash-bd0885.jpg",
+   "excerpt": "<p>SHOWING PEOPLE THE LOVE OF JESUS IN NORTH BEACH</p>"
+  },
+  {
+   "title": "YWAM San Francisco (Tenderloin Neighborhood)",
+   "url": "https://www.ywamsanfrancisco.org",
+   "image": "uploads/screen-shot-2019-08-08-at-11-01-23-pm-6b9d3a.png",
+   "excerpt": "<p>REACHING THE TENDERLOIN COMMUNITY</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/casey-horner-nb6swygngq8-unsplash-0fdcf9.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

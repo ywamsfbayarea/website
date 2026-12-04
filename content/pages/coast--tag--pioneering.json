@@ -1,0 +1,27 @@
+{
+ "path": "/coast/tag/pioneering/",
+ "title": "pioneering",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Santa Cruz",
+   "url": "/coast/santa-cruz",
+   "image": "uploads/brady-frieden-4mjv7esavkm-unsplash-de36ca.jpg",
+   "excerpt": "<p>Join the team in Santa Cruz!</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/nadine-shaabana-ckfqcxj69za-unsplash-530c07.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

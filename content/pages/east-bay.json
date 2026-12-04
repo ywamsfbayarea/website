@@ -1,0 +1,39 @@
+{
+ "path": "/east-bay/",
+ "title": "East Bay",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Berkeley",
+   "url": "/east-bay/berkeley",
+   "image": "uploads/shubham-sharan-z-fq3wbvfmu-unsplash-d26199.jpg",
+   "excerpt": "<p>COME PIONEER A MINISTRY TO THE UNIVERSITY OF CALIFORNIA AT BERKELEY STUDENTS</p>"
+  },
+  {
+   "title": "Omed (Fremont)",
+   "url": "/east-bay/omed",
+   "image": "uploads/mihai-surdu-1w0aqsms-ou-unsplash-7ee257.jpg",
+   "excerpt": "<p>WORKING WITH THE MUSLIM COMMUNITY IN THE BAY AREA</p>"
+  },
+  {
+   "title": "Full House (Dublin)",
+   "url": "http://ywamfullhouse.org/",
+   "image": "uploads/mainb4-9f656f.jpg",
+   "excerpt": "<p>EQUIPPING PEOPLE FOR MISSIONS AT HOME AND ABROAD</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/tyler-casey-ficbiwfopso-unsplash-6c5bd3.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

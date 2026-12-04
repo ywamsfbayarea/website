@@ -1,0 +1,93 @@
+{
+ "path": "/san-francisco/love-your-neighbor-north-beach/",
+ "title": "Love Your Neighbor (North Beach)",
+ "description": "SHOWING PEOPLE THE LOVE OF JESUS IN NORTH BEACH",
+ "type": "post",
+ "heading": "Love Your Neighbor (North Beach)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 5,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/unsplash-image-zoaln3-pjo8-e4c3cf.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 1668,
+         "caption": "<p>Jen and Markus Haeusser directors of Love Your Neighbor</p>"
+        }
+       ]
+      },
+      {
+       "span": 7,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>OUR MISSION</h2><h3>LOVING OUR NEIGHBOR, NEIGHBORHOOD AND EMPOWERING OTHERS TO DO THE SAME</h3>"
+        },
+        {
+         "t": "line"
+        },
+        {
+         "t": "text",
+         "html": "<h2>OUR Vision</h2><p>What if you could change the world right where you are at?  How about simply loving your neighbor?  Not your neighbor in a figurative sense but the person who literally lives next door.  But why does this matter?</p><p>We reside in a neighbor-less society where roughly 7 out of 10 people don’t know those who live around them.  It’s been said that social isolation can lead to illness.  However, establishing authentic friendships not only improves health but has been known to significantly reduce crime in a neighborhood. In an age of division, loving your neighbor brings people together. And what more could you want?</p><p>This ministry in the North Beach neighborhood of San Francisco is a community of people who follow Jesus and seek to intentionally show His love to our neighbors and neighborhood.  Our heart is to not only be involved in our own community but to inspire others to “live local”. We believe that anyone can make a difference just by loving the individuals right around them and taking care of the physical location where they live.</p><p></p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<h3>CONTACT US</h3>"
+    },
+    {
+     "t": "form",
+     "name": "New Form",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "map",
+     "lat": 37.8060532,
+     "lng": -122.41033110000001,
+     "zoom": 12,
+     "title": "",
+     "address": "North Beach, San Francisco, CA",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

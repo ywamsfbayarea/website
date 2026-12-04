@@ -1,0 +1,27 @@
+{
+ "path": "/south-bay/tag/pioneering/",
+ "title": "pioneering",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Stanford University (Palo Alto)",
+   "url": "/south-bay/stanford",
+   "image": "uploads/ye-linn-wai-zx7lvrdenv8-unsplash-499bb9.jpg",
+   "excerpt": "<p>COME PIONEER A MINISTRY TO STANFORD UNIVERSITY STUDENTS!</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/nils-grimm-luqdz92n80q-unsplash-8db6d4.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

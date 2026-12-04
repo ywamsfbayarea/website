@@ -1,0 +1,27 @@
+{
+ "path": "/north-bay/tag/pioneering/",
+ "title": "pioneering",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Sausalito",
+   "url": "/north-bay/sausalito",
+   "image": "uploads/arjun-nair-bhxcropduuu-unsplash-df8b55.jpg",
+   "excerpt": "<p>COME PIONEER A MINISTRY TO ARTISTIC COMMUNITY OF SAUSALITO!</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/sebastien-gabriel-xorffupufeu-unsplash-f63cf4.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "path": "/south-bay/omed-san-jose/",
+ "title": "Omed (San Jose)",
+ "description": "WORKING WITH THE MUSLIM COMMUNITY IN THE BAY AREA",
+ "type": "post",
+ "heading": "Omed (San Jose)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p>There is a growing hunger for the gospel amongst the Iranians. California is home to half of the Iranian population in the United States with many of them located here in the San Francisco Bay area. They will become the future missional leaders for the Middle East and the Bay area is one of the key launching pads for discipleship and equipping them for world missions. Come and join in with what God is doing.</p>"
+    },
+    {
+     "t": "button",
+     "text": "Learn more",
+     "url": "/east-bay/omed",
+     "size": "small",
+     "align": "center"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "path": "/youth/",
+ "title": "Youth",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/scott-webb-o0t1sighafm-unsplash-356812.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 1,
+       "items": []
+      },
+      {
+       "span": 10,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">Youth</h1>"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/perry-grone-lblgffladry-unsplash-c28ff2.jpg",
+         "alt": "",
+         "w": 1667,
+         "h": 1667
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Mission Adventures</h3><h2>Tenderloin, San Francisco</h2><p>Our Outreach Department hosts teams for short-term outreach in the city of San Francisco. Our hope is to see transformation in both San Francisco and our teams. We specialize in youth teams who want to learn how to serve their own communities with greater vision and hope. This program equips the team with opportunities to serve through prayer walks, service projects and sharing the Gospel.</p>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "https://www.ywamsanfrancisco.org/outreach",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 5,
+           "items": [
+            {
+             "t": "button",
+             "text": "Give Now",
+             "url": "https://www.ywamsanfrancisco.org/give",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/yingchou-han-ijriecs3d4g-unsplash-4608d6.jpg",
+         "alt": "",
+         "w": 1667,
+         "h": 1667
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Better Bayview</h3><h2>Bayview, San francisco</h2><p>A vibrant neighborhood that has gone through lots of changes where some have fallen through the cracks. We are reaching out to these young people and helping them through the challenges, difficulties and obstacles they face in ther midst of gentrification and poverty.</p>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "/san-francisco/bayview",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Give Now",
+             "url": "https://www.ywamsanfrancisco.org/give",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 2,
+           "items": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

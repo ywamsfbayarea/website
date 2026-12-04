@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Address of the admin service (Cloudflare Worker, see service/README.md). Empty = key mode (set up once with a GitHub key;
+     editors are kept in admin/keys.json). When it is set, also add the same address to connect-src above. -->
+<meta name="admin-service" content="">
+<title>Site admin · YWAM SF Bay Area</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<div id="app" class="boot"><p class="loading">Loading…</p></div>
+<noscript>The admin page needs JavaScript turned on.</noscript>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

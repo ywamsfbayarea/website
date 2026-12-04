@@ -1,0 +1,70 @@
+{
+ "path": "/south-bay/stanford/",
+ "title": "Stanford University (Palo Alto)",
+ "description": "COME PIONEER A MINISTRY TO STANFORD UNIVERSITY STUDENTS!",
+ "type": "post",
+ "heading": "Stanford University (Palo Alto)",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "image",
+     "src": "uploads/image-asset-c4dd14.jpeg",
+     "alt": "",
+     "w": 2500,
+     "h": 1667
+    },
+    {
+     "t": "text",
+     "html": "<p>This is one we’ve been PRAYING for to happen for years! Are you interested in starting a ministry to Stanford University students? Maybe running a University Discipleship Training School (UDTS)? Please contact us if you are interested in this. Also, join us in prayer that we would see something launch here!</p>"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<p>CONTACT US</p>"
+    },
+    {
+     "t": "form",
+     "name": "CONTACT US",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    },
+    {
+     "t": "map",
+     "lat": 37.4274745,
+     "lng": -122.16971899999999,
+     "zoom": 12,
+     "title": "Stanford University",
+     "address": "",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

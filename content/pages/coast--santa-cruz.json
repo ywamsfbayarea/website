@@ -1,0 +1,45 @@
+{
+ "path": "/coast/santa-cruz/",
+ "title": "Santa Cruz",
+ "description": "Join the team in Santa Cruz!",
+ "type": "post",
+ "heading": "Santa Cruz",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "image",
+     "src": "uploads/simon-shim-wpnquk32rm4-unsplash-1e9679.jpg",
+     "alt": "",
+     "w": 2500,
+     "h": 2000
+    },
+    {
+     "t": "text",
+     "html": "<p>For decades Santa Cruz has drawn young people and those searching for truth. As a result, thousands of people have come to know Jesus there. Over several generations God has used the local church to raise up and send out missionaries and world changers from its shores.</p><p>YWAM Santa Cruz is excited to be a part of that continued work!</p>"
+    },
+    {
+     "t": "button",
+     "text": "Learn more",
+     "url": "https://ywamsantacruz.com",
+     "size": "small",
+     "align": "center"
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "map",
+     "lat": 37.08894069999999,
+     "lng": -122.0942555,
+     "zoom": 12,
+     "title": "",
+     "address": "9550 Old County Road, Ben Lomond, CA, 95005",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

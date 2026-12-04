@@ -1,0 +1,75 @@
+{
+ "path": "/social-justice/",
+ "title": "Social Justice",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/ian-schneider-tammbr4okv4-unsplash-3f39b0.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 1,
+       "items": []
+      },
+      {
+       "span": 10,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">Social Justice</h1>"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/unsplash-image-lc6kpouijwe-79f90d.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 1674
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>The Unhoused</h3><h2>Tenderloin, San Francisco</h2><p>We exist to restore, empower, and serve the poor and marginalized in the Tenderloin neighborhood. Our drop-in center provides free haircuts, access to showers, and prayer. Our team accompany people to the hospital, court and rehabilitation centers. We empower people to contribute to society. We aim to equip them with tools for a stable life, to pursue work, employment and housing.</p>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "https://www.ywamsanfrancisco.org/restorationinitiatives",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

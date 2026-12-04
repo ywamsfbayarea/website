@@ -1,0 +1,11 @@
+_site/
+_cache/
+design-src/squarespace/pages/
+service/node_modules/
+service/.wrangler/
+node_modules/
+.env
+*.key
+.DS_Store
+__pycache__/
+_preview/

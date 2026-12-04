@@ -1,0 +1,201 @@
+{
+ "path": "/immigrants/",
+ "title": "Immigrants",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/immigrant-chart-5a3c01.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">Immigrant Communities</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/m-t-elgassier-g-acucntjnw-unsplash-7e197b.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 2500
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Muslim Community</h3><h2>Omed, Fremont/San Jose</h2><p>Some Immigrants have found community and others are looking to find community in this new land. With some only recently arriving and others here for a few generations we find an incredible mix of backgrounds and culture here. We look to serve these various communities through different efforts in the sphere of education and fitness. Through a demonstration of God’s love to our neighbors we look to serve our community through teaching English, Fitness, and children focussed after school activities. We truly hope to develop deep relationships with our community rooted in love.</p>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "/east-bay/omed",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Give Now",
+             "url": "https://www.ywamsanfrancisco.org/give",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 2,
+           "items": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/md-duran-e0ylff52c6m-unsplash-ee2551.jpg",
+         "alt": "",
+         "w": 1667,
+         "h": 1667
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Chinese Community and beyond.</h3><h2>Berkley/El Cerrito</h2><p>We presently are co laboring with another organization in helping them reach graduate students and scholars from China. This team will continue to reach these people but are wanting to be a support to help start a University Discipleship Training School for undergrad UC Berkeley students from all ethnicities.</p>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "/east-bay/berkeley",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Give Now",
+             "url": "https://www.ywamsanfrancisco.org/give",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 2,
+           "items": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/mihai-surdu-1w0aqsms-ou-unsplash-89c8ac.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 2500
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>Yemeni Community</h3><h2>Tenderloin, san Francisco</h2><p>There are over 1000 people that speak Arabic in the Tenderloin neighborhood of San Francisco. Many of these come from Yemen. Cross cultural challenges such as language, food and culture can be made less difficult as we help them to cross these barriers in practical ways.</p>"
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "https://www.ywamsanfrancisco.org/",
+             "size": "small",
+             "align": "center"
+            }
+           ]
+          },
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Give Now",
+             "url": "https://www.ywamsanfrancisco.org/give",
+             "size": "small",
+             "align": "center"
+            }
+           ]
+          },
+          {
+           "span": 2,
+           "items": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

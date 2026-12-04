@@ -1,0 +1,141 @@
+{
+ "site_title": "YWAM San Francisco Bay Area",
+ "tagline": "Youth With A Mission San Francisco Bay Area",
+ "logo": "uploads/ywam-bay-area-circle-a1a699.png",
+ "nav": [
+  {
+   "label": "PEOPLES",
+   "items": [
+    {
+     "label": "People",
+     "url": "/peoples"
+    },
+    {
+     "label": "Youth",
+     "url": "/youth"
+    },
+    {
+     "label": "Young Adults",
+     "url": "/young-adults"
+    },
+    {
+     "label": "The Unhoused",
+     "url": "/the-unhoused"
+    },
+    {
+     "label": "Immigrants",
+     "url": "/immigrants"
+    }
+   ]
+  },
+  {
+   "label": "PLACES",
+   "items": [
+    {
+     "label": "Places",
+     "url": "/places"
+    },
+    {
+     "label": "San Francisco",
+     "url": "/san-francisco"
+    },
+    {
+     "label": "Coast/Santa Cruz",
+     "url": "/coast"
+    },
+    {
+     "label": "Oakland/East Bay",
+     "url": "/east-bay"
+    },
+    {
+     "label": "Silicon Valley/South Bay",
+     "url": "/south-bay"
+    },
+    {
+     "label": "Wine Country/North Bay",
+     "url": "/north-bay"
+    }
+   ]
+  },
+  {
+   "label": "PASSIONS",
+   "items": [
+    {
+     "label": "Passions",
+     "url": "/passions"
+    },
+    {
+     "label": "The Arts",
+     "url": "/the-arts"
+    },
+    {
+     "label": "Discipleship",
+     "url": "/discipleship"
+    },
+    {
+     "label": "Friendship",
+     "url": "/friendship"
+    },
+    {
+     "label": "Social Justice",
+     "url": "/social-justice"
+    },
+    {
+     "label": "Sports",
+     "url": "/sports"
+    },
+    {
+     "label": "Universities",
+     "url": "/universities"
+    }
+   ]
+  },
+  {
+   "label": "About Us",
+   "items": [
+    {
+     "label": "Contact Us",
+     "url": "/contact-us"
+    },
+    {
+     "label": "Speakers",
+     "url": "/speakers"
+    },
+    {
+     "label": "Staff Opportunities",
+     "url": "/staff-opportunities"
+    },
+    {
+     "label": "Board",
+     "url": "/board"
+    },
+    {
+     "label": "Resources",
+     "url": "/resources-1"
+    }
+   ]
+  },
+  {
+   "label": "Donate",
+   "url": "/donate"
+  }
+ ],
+ "footer_links": [
+  {
+   "label": "Instagram",
+   "url": "/instagram"
+  },
+  {
+   "label": "Facebook",
+   "url": "/facebook-links"
+  },
+  {
+   "label": "Tumblr",
+   "url": "/tumblr"
+  }
+ ],
+ "footer_note": "",
+ "form_email": "",
+ "analytics_cloudflare_token": "",
+ "analytics_ga4_id": ""
+}

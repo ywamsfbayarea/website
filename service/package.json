@@ -1,0 +1,15 @@
+{
+  "name": "ywamsfbayarea-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YWAM SF Bay Area website admin service (Cloudflare Worker + D1)",
+  "type": "module",
+  "scripts": {
+    "test": "node test/run.mjs",
+    "dev": "node test/dev.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

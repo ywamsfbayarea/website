@@ -1,0 +1,54 @@
+{
+ "path": "/contact-us/",
+ "title": "Contact Us",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "image",
+     "src": "uploads/daiwei-lu-svkpufy6iv0-unsplash-cc1e70.jpg",
+     "alt": "",
+     "layout": "collage",
+     "w": 2500,
+     "h": 1139,
+     "caption": "<p>CONTACT US</p>"
+    },
+    {
+     "t": "text",
+     "html": "<h3>Please complete the form below</h3>"
+    },
+    {
+     "t": "form",
+     "name": "New Form",
+     "fields": [
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Subject",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you!"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "path": "/ywam-intl-city-declaration/",
+ "title": "YWAM Intl City Declaration",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">The Vancouver Declaration</h1>"
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\"><em>We endeavour to partner with our fellow YWAM regions in other parts of the world to engage Cities. <br>We endeavour to partner with the body of Christ in the transformation of our Cities. <br>We endeavour to plant churches amongst the most unreached immigrant people groups in our cities and empower them to reach their own people throughout the world. <br>We endeavour to start more Training Centres in strategic locations inside Cities and to increase City Ministry from our training locations. <br>We endeavour to engage the issues of injustice that our society is facing such as human trafficking, domestic violence, poverty, homelessness, at risk youth etc.. <br>We endeavour to spread the strategic message of City Ministry throughout the YWAM world by advocacy, education, vision casting and providing practical tools. <br>We endeavour that our operating locations in North America are incarnational and reflect the ethnic diversity of our Cities. <br>We endeavour to reach the whole City from the powerless to the powerful with the whole Gospel.</em></p><p class=\"ta-center\"><em>Vancouver, British Columbia, Canada - 24 April 2008</em></p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "path": "/north-bay/santarosa/",
+ "title": "YWAM Santa Rosa",
+ "description": "Equipping Missionaries to thrive through coaching, debrief, and training…",
+ "type": "post",
+ "heading": "YWAM Santa Rosa",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/unsplash-image-sv81ci088mq-745e53.jpg",
+         "alt": "",
+         "w": 2500,
+         "h": 1668
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Contact Us",
+             "url": "https://www.ywamsantarosa.org/contact-9",
+             "size": "medium",
+             "align": "center"
+            }
+           ]
+          },
+          {
+           "span": 3,
+           "items": [
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "https://www.ywamsantarosa.org/",
+             "size": "medium",
+             "align": "center"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "spacer",
+         "size": 1
+        },
+        {
+         "t": "map",
+         "lat": 38.440429,
+         "lng": -122.7140548,
+         "zoom": 12,
+         "title": "",
+         "address": "Santa Rosa, CA",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p><strong>YWAM California and Santa Rosa<br></strong>It was the relationships that had been built by Loren and Darlene Cunningham, the Dawsons and the Eachus that formed the foundation. In the late 1970's and early 1980's YWAM partnered with a church in Santa Rosa called Christian Life Center establishing a parallel program to YWAM's entry level course, the program was called Genesis. Many of those graduates, including John Dawson, went on to serve the Lord locally and globally.<br><br>With a deep-rooted commitment to outreach, training, and community impact, YWAM Santa Rosa continues the mission of equipping individuals to serve both locally and globally, carrying forward YWAM’s legacy of transforming lives for over five decades in California.</p>"
+        }
+       ]
+      },
+      {
+       "span": 0,
+       "items": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

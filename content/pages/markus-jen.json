@@ -1,0 +1,68 @@
+{
+ "path": "/markus-jen/",
+ "title": "BIO-Markus&Jen",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">BIOGRAPHY</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/jen-and-markus-2020-3-5f41e1.jpg",
+         "alt": "",
+         "w": 3656,
+         "h": 2437
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 1,
+           "items": []
+          },
+          {
+           "span": 5,
+           "items": [
+            {
+             "t": "text",
+             "html": "<p>They also speak on:</p><ul><li><p>Father Heart of God</p></li><li><p>Fundraising and Finances</p></li></ul>"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "button",
+         "text": "CONTACT",
+         "url": "mailto:contact@l-y-n.org?subject=Teaching%20Inquiry%20from%20YWAM%20Bay%20Area%20Website",
+         "size": "medium",
+         "align": "center"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>MARKUS &amp; JEN HAEUSSER</h3><p>Markus and Jen Haeusser have served with YWAM for almost 20 years. Meeting in San Francisco, they’ve been married for 10 years, have a beautiful son and live and work in the “Little Italy” neighborhood called North Beach. The heart of their ministry called “Love Your Neighbor”; is to love their neighbors, neighborhood and empower others to do the same. Even though their focus is local, Markus and Jen have done teaching and speaking throughout the United States as well as Jamaica, Germany and Korea. Between the two of them, they have worked with refugees, homeless, women caught in exploitation, youth, elderly and International students. Both have completed counseling schools with YWAM. In their free time, Jen enjoys swimming in the cold San Francisco bay and Markus excels at building things out of Legos.</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "path": "/east-bay/tag/pioneering/",
+ "title": "pioneering",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Berkeley",
+   "url": "/east-bay/berkeley",
+   "image": "uploads/shubham-sharan-z-fq3wbvfmu-unsplash-d26199.jpg",
+   "excerpt": "<p>COME PIONEER A MINISTRY TO THE UNIVERSITY OF CALIFORNIA AT BERKELEY STUDENTS</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/tyler-casey-ficbiwfopso-unsplash-6c5bd3.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}

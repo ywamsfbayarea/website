@@ -1,0 +1,211 @@
+{
+ "path": "/speakers/",
+ "title": "Speakers",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 1,
+       "items": []
+      },
+      {
+       "span": 10,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">YWAM Bay Area Speakers</h1>"
+        }
+       ]
+      },
+      {
+       "span": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-09-24-at-12-16-17-am-45c665.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 399,
+         "h": 399,
+         "caption": "<p>Tim Svoboda</p><p>Common Speaking Topics:</p><p>- Strategies for reaching Cities</p><p>- Urban Ministry</p><p>- Contextualization in a Hyperdiverse context</p><p>- Theology of Place and Incarnational Ministry</p><p>… and more.</p>"
+        },
+        {
+         "t": "text",
+         "html": "<h2>Language: English</h2>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/tim-svoboda",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/sylvia-square-c84999.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 1365,
+         "h": 1365,
+         "caption": "<p>Sylvia Kamande</p><p>Common Speaking Topics:</p><p>- Recognizing the Voice of God</p><p>- Holy Spirit</p><p>- Sabbath and Rest</p><p>- The Theology of Missions and Cross-Cultural interpretation &amp; communication</p><p>- Racial Reconciliation</p><p>- Women in Ministry</p><p>…. and more.</p>"
+        },
+        {
+         "t": "text",
+         "html": "<h2>Language: English, Spanish</h2>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/sylvia-kamande",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/bd9a4ce6-30dd-4d44-a62e-747394028088-1-201-a-b6cd85.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2500,
+         "h": 2500,
+         "caption": "<p>Mateo Alzate</p><p>Common Speaking Topics:</p><p>- Biblical/Kingdom Worldview</p><p>- Spiritual Rhythms</p><p>- Race and the Gospel</p><p>- The Heart of God towards the Immigrant</p><p>- Youth Ministry: the future of your church and community</p>"
+        },
+        {
+         "t": "text",
+         "html": "<h2>Language: English, SPANISH</h2>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/mateo-alzate",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/dsc-3662-fe6aaf.jpg",
+         "alt": "",
+         "layout": "stack",
+         "w": 2226,
+         "h": 2226,
+         "caption": "<p>Gabrielle Alzate</p><p>Common Speaking Topics:</p><p>- Identity.</p><p>- Hearing God’s Voice.</p><p>- Community Development.</p><p>- Youth Ministry.</p><p>- Leadership Development.</p>"
+        },
+        {
+         "t": "text",
+         "html": "<h2>LANGUAGE: ENGLISH</h2>"
+        },
+        {
+         "t": "button",
+         "text": "Learn more",
+         "url": "/gabby-alzate",
+         "size": "small",
+         "align": "left"
+        }
+       ]
+      },
+      {
+       "span": 8,
+       "items": [
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 4,
+           "items": [
+            {
+             "t": "image",
+             "src": "uploads/jen-and-markus-2020-08-1758bc.jpg",
+             "alt": "",
+             "layout": "stack",
+             "w": 1667,
+             "h": 1667,
+             "caption": "<p>Markus &amp; Jen Haeusser</p><p>Common Speaking Topics:</p><p>- Loving Your Neighbor and Neighborhood</p><p>- How to Build Community</p><p>- Relationships</p><p>- The Design and Purpose of People</p><p>… and more.</p>"
+            },
+            {
+             "t": "text",
+             "html": "<h2>LANGUAGE: ENGLISH, GERMAN</h2>"
+            },
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "/markus-jen",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          },
+          {
+           "span": 4,
+           "items": [
+            {
+             "t": "image",
+             "src": "uploads/steve-442705.jpg",
+             "alt": "",
+             "layout": "stack",
+             "w": 500,
+             "h": 500,
+             "caption": "<p>Steve Binnquist</p><p>Common Speaking Topics:</p><p>- Discipleship</p><p>- How to study the Bible</p><p>- Biblical Worldview</p><p>- Overview of the Bible</p>"
+            },
+            {
+             "t": "text",
+             "html": "<h2>LANGUAGE: ENGLISH</h2>"
+            },
+            {
+             "t": "button",
+             "text": "Learn more",
+             "url": "/steve-binnquist",
+             "size": "small",
+             "align": "left"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "line"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "path": "/instagram/",
+ "title": "Instagram Links",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/instagram-header-d39e72.png"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": []
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2><a href=\"https://www.instagram.com/explore/tags/ywambayarea/\" target=\"_blank\" rel=\"noopener\">#YWAMBayArea</a></h2>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2><a href=\"https://www.instagram.com/explore/tags/ywambayareafamily/\" target=\"_blank\" rel=\"noopener\">#YWAMBayAreaFamily</a></h2>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": []
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-08-15-at-6-22-19-am-1877da.jpg",
+         "alt": "",
+         "w": 152,
+         "h": 152,
+         "link": "https://www.instagram.com/ywam_org/",
+         "caption": "<p>YWAM International</p>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-2bshot-2b2019-08-15-2bat-2b6-20-42-2bam-a776a4.jpg",
+         "alt": "",
+         "w": 152,
+         "h": 152,
+         "link": "https://www.instagram.com/ywamsf/",
+         "caption": "<p>YWAM San Francisco, TTOC</p>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-09-24-at-1-27-34-pm-a74ceb.jpg",
+         "alt": "",
+         "w": 164,
+         "h": 164,
+         "link": "https://www.instagram.com/becausejusticematters/",
+         "caption": "<p>Because Justice Matters</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/screen-shot-2019-08-15-at-6-00-19-am-239029.jpg",
+         "alt": "",
+         "w": 155,
+         "h": 155,
+         "link": "https://www.instagram.com/ywamfm/",
+         "caption": "<p>YWAM Frontier Missions</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam-santarosa-54a317.jpg",
+         "alt": "",
+         "w": 150,
+         "h": 150,
+         "link": "https://www.instagram.com/ywamsantarosa",
+         "caption": "<p>YWAM Santa Rosa</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/loveyourneighborssf-44e5dc.jpg",
+         "alt": "",
+         "w": 150,
+         "h": 150,
+         "link": "https://www.instagram.com/loveyourneighborsf",
+         "caption": "<p>Love Your Neighbors SF</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/ywam-santacruz-93c23d.jpg",
+         "alt": "",
+         "w": 150,
+         "h": 150,
+         "link": "https://www.instagram.com/ywamsantacruz",
+         "caption": "<p>YWAM Santa Cruz</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

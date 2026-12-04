@@ -1,0 +1,74 @@
+{
+ "path": "/north-bay/ywam-frontier-missions-office/",
+ "title": "YWAM Frontier Missions",
+ "description": "RELATIONALLY CONNECTED TO AND INCLUDED IN THE YWAM SF BAY AREA FAMILY",
+ "type": "post",
+ "heading": "YWAM Frontier Missions",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/image-asset-a5676f.jpeg",
+         "alt": "",
+         "w": 2500,
+         "h": 1667
+        },
+        {
+         "t": "image",
+         "src": "uploads/image-asset-86d8dc.jpeg",
+         "alt": "",
+         "w": 2500,
+         "h": 1669
+        },
+        {
+         "t": "image",
+         "src": "uploads/image-asset-486157.jpeg",
+         "alt": "",
+         "w": 2500,
+         "h": 1667
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p><strong>YWAM-FM is one of YWAM’s largest international ministries.</strong> As our name says, the focus is upon the “frontiers”—areas or peoples who have not yet been reached with the gospel. YWAM-FM has hundreds of teams serving in more than 150 unreached people groups.</p><p>We’ve seen hundreds of thousands of unreached peoples become obedient disciples of Jesus. We have launched dozens of <a href=\"https://www.ywamfm.org/category/disciple-making-movement-launch-stories\">Disciple-Making Movements</a>/Church Planting Movements among the unreached.</p><p>As Jesus’ disciples, our calling is to obey the Great Commandment and the Great Commission. It’s that simple. A person cannot obey one without obeying the other. When we love God and love our neighbor as ourselves, our natural desire is to invite our neighbors to follow Jesus as well. In making new disciples, we teach them to do the same.</p><p>There are so many creative options for loving service to others. In our serving, our constant hope and prayer is that in the end, the people we serve will choose to follow Jesus. Here’s how we express YWAM-FM’s mission, our hearts’ desire:</p><h3 class=\"ta-center\"><strong>To empower unreached peoples to become obedient disciples of Jesus and help them start transformational Disciple-Making Movements.</strong></h3><p>YWAM-FM is primarily involved in three main activities:</p><ol><li><p>Mobilization</p></li><li><p><a href=\"https://www.ywamfm.org/events\">Training</a></p></li><li><p>Disciple-making among the unreached</p></li></ol><p>Our commitment is to bring the life-changing, community-transforming power of the gospel to unreached peoples. We work to present the good news in understandable ways. New believers begin to lovingly obey and follow Jesus. They gather together in simple fellowships. God speaks to them through His Word and His Spirit. God empowers them to spread the blessings of His Kingdom within their families, among their neighbors, throughout their societies, and across the nations. <a href=\"http://www.dmmsfrontiermissions.com/dmms-disciple-making-movements-why-we-need-them\" target=\"_blank\" rel=\"noopener\">Disciples make disciples</a> who make disciples—a movement emerges.</p><h2 class=\"ta-center\">FM = DMMs + UPGs</h2><h2 class=\"ta-center\"><em>Frontier Missions = DMMs (Disciple-Making Movements) in UPGs (Unreached People Groups)</em></h2><p>God is doing <a href=\"https://www.ywamfm.org/category/disciple-making-movement-launch-stories\">Disciple-Making Movements</a> through us now on many continents. We are extremely grateful for what He is doing. God will do more, will you let Him use you? Join us!</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "button",
+     "text": "Learn more",
+     "url": "https://www.ywamfm.org/",
+     "size": "small",
+     "align": "center"
+    },
+    {
+     "t": "map",
+     "lat": 38.2975381,
+     "lng": -122.28686500000003,
+     "zoom": 12,
+     "title": "",
+     "address": "Napa, CA",
+     "size": 12
+    }
+   ]
+  }
+ ]
+}

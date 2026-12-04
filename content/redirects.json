@@ -1,0 +1,24 @@
+{
+ "redirects": [
+  {
+   "from": "/people/",
+   "to": "/peoples/"
+  },
+  {
+   "from": "/place/",
+   "to": "/places/"
+  },
+  {
+   "from": "/passion/",
+   "to": "/passions/"
+  },
+  {
+   "from": "/contact-us-1/",
+   "to": "/contact-us/"
+  },
+  {
+   "from": "/homeless/",
+   "to": "/the-unhoused/"
+  }
+ ]
+}

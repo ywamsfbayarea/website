@@ -1,0 +1,68 @@
+{
+ "path": "/tim-svoboda/",
+ "title": "BIO-Tim",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">BIOGRAPHY</h1>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/timsvoboda-pic-e3c23b.jpg",
+         "alt": "",
+         "w": 1199,
+         "h": 800
+        },
+        {
+         "t": "row",
+         "cols": [
+          {
+           "span": 1,
+           "items": []
+          },
+          {
+           "span": 5,
+           "items": [
+            {
+             "t": "text",
+             "html": "<p>He also speaks on:</p><ul><li><p>Spheres of Stewardship through Servanthood</p></li><li><p>The Unreached at our doorstep</p></li><li><p>Leadership Development</p></li><li><p>Building bridges of Love</p></li><li><p>Lordship of Jesus</p></li></ul>"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "button",
+         "text": "CONTACT",
+         "url": "mailto:tim@ywamsanfrancisco.org?subject=Teaching%20Inquiry%20from%20YWAM%20Bay%20Area%20Website",
+         "size": "medium",
+         "align": "center"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3>TIMOTHY SVOBODA</h3><p>Timothy Svoboda previously served as the International Urban missions Director for Youth With A Mission and currently serves as the City Coordinator for YWAM San Francisco and the Bay Area. Tim, his wife and children have served in India from 1983 to 2007. Tim was the National Director for YWAM India, the South Asia Urban Ministry Coordinator and the Chennai City Coordinator. YWAM Chennai has developed into a decentralized movement of 17 focused teams that are living incarnationally and reaching out to leprosy patients, slum dwellers, university students, urban middle class people, Muslims, and into other sectors of society. Tim also was one of the founders for Chennai Transformation Network which is a movement that unites the Christians of the city for transformational ministry. Tim and Karol currently live in San Francisco giving leadership to the ministry of YWAM there and around the world in cities. Tim has also served on the Global Leadership Team for YWAM international and locally Tim has served on several San Francisco faith initiatives. Tim earned his Doctorate in Ministry from the Bakke Graduate University in 2007 and has been an adjunct professor for BGU for their courses in India.</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

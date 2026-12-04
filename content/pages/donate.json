@@ -1,0 +1,60 @@
+{
+ "path": "/donate/",
+ "title": "Donate",
+ "description": "Your donations given here will be allocated for our Annual Retreat to provide free/low cost respite for our workers in the field (depending on how many donations we receive). \n \nThank you for loving on our team with your gift!",
+ "type": "page",
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/unsplash-image-zyx1bk9mqma-7c2e9c.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 7,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h1 class=\"ta-center\">DONATE</h1><h3>Every year our entire YWAM Bay Area Family gathers for a couple of days for refreshing, renewal and valuable connection time during out Annual Staff Retreat.</h3>"
+        }
+       ]
+      },
+      {
+       "span": 5,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/67612536-2440304336031415-7397230007921147904-o-559846.jpg",
+         "alt": "",
+         "w": 1952,
+         "h": 1363
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<p>This time is valuable because while we all work in many different locations, we are held together by common heart and vision and relational bonds that are not easily broken. While many of our key leaders gather with a regular rhythm throughout the year, times when we are ALL present are usually reserved for our times of retreat.</p><p>The ALL staff retreat is a sacred space where we heal, connect, refresh and take with us a feeling of being seen and a part of something bigger.</p><p>Our heart is to love on our staff and their families, who work tirelessly being the hands and feet of Jesus, to have an experience where they are loved on and receive some of the love and care they themselves show on location where God has called them.</p><p>We hope to provide this time at no (or minimal) cost but this depends on how many donations we can collect.</p><p>Your donations given here will be allocated for our Annual Retreat to provide free/low cost respite for our workers in the field. Thank you for loving on our team with your gift!</p>"
+    },
+    {
+     "t": "code",
+     "html": "<div class=\"ybg\">\n<img alt=\"YWAM San Francisco Bay Area\" class=\"ybg-logo\" src=\"uploads/ywam-bay-area-circle-a1a699.png\"/>\n<h2 class=\"ybg-title\">Give to YWAM SF Bay Area</h2>\n<p class=\"ybg-sub\">Choose how you'd like to give.</p>\n<div class=\"ybg-grid\">\n<div class=\"ybg-card\">\n<h3>Bay Area General Donation</h3>\n<p>Support YWAM's work across the whole Bay Area, or our annual Staff Retreat.</p>\n<select aria-label=\"Choose a gift\" class=\"ybg-sel\">\n<option value=\"\">Choose a gift…</option>\n<option data-hint='Choose \"Bay Area General Donation\" on the form' value=\"https://connect.clickandpledge.com/w/Form/491bc397-793b-441c-94a1-ab230bf32f30?trk=General\">Bay Area General Donation</option>\n<option data-hint='Choose \"Staff Retreat\" on the form' value=\"https://connect.clickandpledge.com/w/Form/491bc397-793b-441c-94a1-ab230bf32f30?trk=StaffRetreat\">Staff Retreat</option>\n</select>\n<a aria-disabled=\"true\" class=\"ybg-btn ybg-go\" href=\"#\">Continue</a>\n<span class=\"ybg-hint\"> </span>\n</div>\n<div class=\"ybg-card\">\n<h3>Ministry</h3>\n<p>Give to a specific Bay Area ministry location.</p>\n<select aria-label=\"Choose a ministry\" class=\"ybg-sel\">\n<option value=\"\">Choose a ministry…</option>\n<option value=\"https://ywamsanfrancisco.org/give/\">YWAM Tenderloin</option>\n<option value=\"https://connect.clickandpledge.com/w/Form/e8f3c42e-ee7c-4b0e-95f2-a7db5b08c114\">Santa Cruz</option>\n<option data-hint='Choose \"Love Your Neighbor\" on the form' value=\"https://connect.clickandpledge.com/w/Form/491bc397-793b-441c-94a1-ab230bf32f30?trk=LoveYourNeighbor\">Love Your Neighbor</option>\n<option data-hint='Choose \"Berkeley\" on the form' value=\"https://connect.clickandpledge.com/w/Form/491bc397-793b-441c-94a1-ab230bf32f30?trk=Berkeley\">Berkeley</option>\n<option data-hint='Choose \"OMED\" on the form' value=\"https://connect.clickandpledge.com/w/Form/491bc397-793b-441c-94a1-ab230bf32f30?trk=OMED\">OMED</option>\n<option value=\"https://confirmsubscription.com/h/signup/t/91B86F0FB3A505A6\">Subscribe to our Bay Area updates</option>\n</select>\n<a aria-disabled=\"true\" class=\"ybg-btn ybg-go\" href=\"#\">Continue</a>\n<span class=\"ybg-hint\"> </span>\n</div>\n<div class=\"ybg-card\">\n<h3>YWAM Staff Support</h3>\n<p>Support one of our YWAM staff members or families.</p>\n<div aria-hidden=\"true\" class=\"ybg-ph\"></div>\n<a class=\"ybg-btn\" href=\"https://connect.clickandpledge.com/w/Form/491bc397-793b-441c-94a1-ab230bf32f30?trk=StaffSupport\">Give</a>\n<span class=\"ybg-hint\">On the form, choose \"YWAM Staff Support\" and the staff member</span>\n</div>\n</div>\n<p class=\"ybg-sub2\"><a href=\"https://confirmsubscription.com/h/signup/t/91B86F0FB3A505A6\">Subscribe to our Bay Area updates</a></p>\n</div>\n<style>\n.ybg{max-width:1040px;margin:0 auto;text-align:center;padding:8px 16px;box-sizing:border-box}\n.ybg *{box-sizing:border-box}\n.ybg-logo{width:120px;height:auto;margin:0 auto 12px;display:block}\n.ybg-title{margin:0 0 6px}\n.ybg-sub{margin:0 0 28px;opacity:.8}\n.ybg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}\n.ybg-card{border:1px solid #ddd;border-radius:10px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;background:#fff}\n.ybg-card h3{margin:0 0 8px}\n.ybg-card p{margin:0 0 18px;font-size:.95em;flex-grow:1}\n.ybg-btn{display:inline-block;background:#1b1b1b;color:#fff !important;text-decoration:none !important;padding:12px 32px;border-radius:6px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.85em;transition:opacity .15s}\n.ybg-btn:hover{opacity:.8}\n.ybg-btn[aria-disabled=\"true\"]{opacity:.4;pointer-events:none}\n.ybg select{width:100%;height:46px;padding:0 10px;margin:0 0 14px;border:1px solid #bbb;border-radius:6px;font-size:1em;background:#fff}\n.ybg-hint{font-size:.78em;opacity:.65;margin-top:10px;height:4.8em;line-height:1.4;overflow:visible}\n.ybg-ph{height:46px;margin:0 0 14px;width:100%}\n.ybg-btn{width:160px;text-align:center}\n.ybg-sub2{margin-top:28px}\n@media (max-width:767px){.ybg-grid{grid-template-columns:1fr}}\n</style>\n<script>\n(function(){\n  document.querySelectorAll('.ybg-card').forEach(function(card){\n    var sel=card.querySelector('.ybg-sel'),go=card.querySelector('.ybg-go'),hint=card.querySelector('.ybg-hint');\n    if(!sel)return;\n    sel.addEventListener('change',function(){\n      var o=sel.options[sel.selectedIndex],v=sel.value;\n      if(v){go.href=v;go.setAttribute('aria-disabled','false');go.textContent=/Subscribe/.test(o.text)?'Subscribe':'Give';}\n      else{go.href='#';go.setAttribute('aria-disabled','true');go.textContent='Continue';}\n      hint.textContent=o.getAttribute('data-hint')||'\\u00a0';\n    });\n  });\n})();\n</script>"
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "line"
+    }
+   ]
+  }
+ ]
+}

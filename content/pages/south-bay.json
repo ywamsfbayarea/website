@@ -1,0 +1,33 @@
+{
+ "path": "/south-bay/",
+ "title": "South Bay",
+ "description": "",
+ "type": "list",
+ "posts": [
+  {
+   "title": "Stanford University (Palo Alto)",
+   "url": "/south-bay/stanford",
+   "image": "uploads/ye-linn-wai-zx7lvrdenv8-unsplash-499bb9.jpg",
+   "excerpt": "<p>COME PIONEER A MINISTRY TO STANFORD UNIVERSITY STUDENTS!</p>"
+  },
+  {
+   "title": "Omed (San Jose)",
+   "url": "/south-bay/omed-san-jose",
+   "image": "uploads/mhrezaa-8qb-shiws08-unsplash-819708.jpg",
+   "excerpt": "<p>WORKING WITH THE MUSLIM COMMUNITY IN THE BAY AREA</p>"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "background": {
+    "src": "uploads/nils-grimm-luqdz92n80q-unsplash-8db6d4.jpg"
+   },
+   "items": []
+  },
+  {
+   "id": "main",
+   "items": []
+  }
+ ]
+}
