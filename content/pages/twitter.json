@@ -57,6 +57,7 @@
          "alt": "",
          "w": 187,
          "h": 192,
+         "ratio": 75.0,
          "link": "https://twitter.com/YWAMSF",
          "caption": "<p>YWAM San Francisco, TTOC</p>"
         }
@@ -71,6 +72,7 @@
          "alt": "",
          "w": 187,
          "h": 192,
+         "ratio": 75.0,
          "link": "https://twitter.com/BJM_SF",
          "caption": "<p>Because Justice Matters, San Francisco</p>"
         }
@@ -85,6 +87,7 @@
          "alt": "",
          "w": 187,
          "h": 192,
+         "ratio": 73.8,
          "link": "https://twitter.com/YWAMEmberInk",
          "caption": "<p>YWAM Ember Ink, San Jose</p>"
         }
@@ -104,6 +107,7 @@
          "alt": "",
          "w": 187,
          "h": 192,
+         "ratio": 75.0,
          "link": "https://twitter.com/ywam",
          "caption": "<p>YWAM International</p>"
         }

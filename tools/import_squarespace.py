@@ -59,12 +59,14 @@ def link(href):
     p = urllib.parse.urlparse(href)
     if p.scheme in ('http', 'https') and p.netloc.lower() in SITE_HOSTS:
         href = (p.path or '/') + (('#' + p.fragment) if p.fragment else '')
+    if href.rstrip('/') == '/homeless':  # old page, now /the-unhoused (redirect kept)
+        href = '/the-unhoused'
     if href.startswith('/s/'):  # Squarespace file storage
         return 'https://ywamsfbayarea.org' + href
     return href
 
 ALLOWED = {'p', 'h1', 'h2', 'h3', 'h4', 'strong', 'em', 'b', 'i', 'u', 'a', 'br', 'ul', 'ol', 'li', 'blockquote', 's', 'sup', 'sub', 'span'}
-def clean_html(node):
+def clean_html(node, top=True):
     """Keep simple formatting only: the admin edits this as rich text."""
     out = []
     for c in node.children:
@@ -75,7 +77,7 @@ def clean_html(node):
         if tag in ('style', 'script', 'noscript'): continue
         if tag == 'b': tag = 'strong'
         if tag == 'i': tag = 'em'
-        inner = clean_html(c)
+        inner = clean_html(c, False)
         if tag not in ALLOWED:
             out.append(inner); continue
         attrs = ''
@@ -90,20 +92,46 @@ def clean_html(node):
         if tag == 'span':  # spans only carry Squarespace styling
             out.append(inner); continue
         if tag == 'br': out.append('<br>'); continue
+        if tag in BLOCK_TAGS: inner = inner.strip()
         if tag in ('p', 'h1', 'h2', 'h3', 'h4', 'li') and not inner.strip():
             if tag == 'p': out.append('<p></p>')
             continue
+        if tag in INLINE_TAGS:
+            # keep the spaces that sat just inside an inline tag ("the<em> word </em>and") outside it
+            lead = ' ' if inner[:1].isspace() else ''
+            trail = ' ' if inner[-1:].isspace() else ''
+            out.append('%s<%s%s>%s</%s>%s' % (lead, tag, attrs, inner.strip(), tag, trail)); continue
         out.append('<%s%s>%s</%s>' % (tag, attrs, inner, tag))
-    return re.sub(r'[ \t\r\n]+', ' ', ''.join(out)).replace('> <', '><').strip()
+    s = re.sub(r'[ \t\r\n\u00a0]+', lambda m: '\u00a0' if m.group(0) == '\u00a0' else ' ', ''.join(out))
+    if not top: return s
+    # spaces only matter inside text: drop the ones between block tags
+    s = re.sub(r'\s*(</?(?:p|h1|h2|h3|h4|ul|ol|li|blockquote)(?: [^>]*)?>|<br>)\s*', lambda m: m.group(1), s)
+    return s.strip()
+
+BLOCK_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'li', 'ul', 'ol', 'blockquote'}
+INLINE_TAGS = {'strong', 'em', 'u', 'a', 's', 'sup', 'sub'}
 
 def txt(node): return re.sub(r'\s+', ' ', node.get_text(' ', strip=True)) if node else ''
 
 # ---------------------------------------------------------------- blocks
+CONTAINER = 1330  # Squarespace content width (px) at a normal desktop window
+
+def spacer_size(b, width):
+    """Height of a Squarespace spacer in 34px steps (the block's 17px padding top and bottom included).
+    Unsized spacers are one line (about 32px) plus data-aspect-ratio % of the column width."""
+    cls = ' '.join(b.get('class', []))
+    if 'sized' in cls.split():
+        return vsize(b)
+    try: ratio = float(b.get('data-aspect-ratio') or 0)
+    except ValueError: ratio = 0
+    px = 34 + 32 + ratio / 100 * CONTAINER * width / 12
+    return max(1, round(px / 34 * 2) / 2)
+
 def vsize(b):
     m = re.search(r'vsize-(\d+)', ' '.join(b.get('class', [])))
     return int(m.group(1)) if m else 1
 
-def block(b, warnings):
+def block(b, warnings, width=12):
     cls = ' '.join(b.get('class', []))
     content = b.select_one('.sqs-block-content') or b
     extra = {}
@@ -116,7 +144,7 @@ def block(b, warnings):
         h = clean_html(content)
         return dict(t='text', html=h, **extra) if h else None
     if 'sqs-block-spacer' in cls:
-        return dict(t='spacer', size=vsize(b), **extra)
+        return dict(t='spacer', size=spacer_size(b, width), **extra)
     if 'sqs-block-horizontalrule' in cls:
         return dict(t='line', **extra)
     if 'sqs-block-button' in cls:
@@ -141,6 +169,13 @@ def block(b, warnings):
         if layout and layout != 'inline': out['layout'] = layout
         dims = img.get('data-image-dimensions')
         if dims and 'x' in dims: out['w'], out['h'] = [int(x) for x in dims.split('x')]
+        # Squarespace crops inline photos to the block's aspect ratio (height as % of width)
+        try: ratio = float(b.get('data-aspect-ratio') or 0)
+        except ValueError: ratio = 0
+        if ratio and layout == 'inline' and out.get('w') and abs(ratio - out['h'] / out['w'] * 100) > 1.5:
+            out['ratio'] = round(ratio, 2)
+            fp = img.get('data-image-focal-point')
+            if fp and fp != '0.5,0.5': out['focus'] = fp
         if a: out['link'] = link(a.get('href'))
         if cap and txt(cap): out['caption'] = clean_html(cap)
         # design overlays (card/poster) keep their title text as a caption
@@ -189,8 +224,13 @@ def block(b, warnings):
     warnings.append('unknown block: ' + cls)
     return None
 
-def layout(node, warnings):
-    """sqs-layout / row / col  ->  list of items; a row is {'t':'row','cols':[{'span':n,'items':[...]}]}."""
+def only_space(items):
+    return all(i.get('t') == 'spacer' for i in items)
+
+def layout(node, warnings, width=12):
+    """sqs-layout / row / col  ->  list of items; a row is {'t':'row','cols':[{'span':n,'items':[...]}]}.
+    Spacers that only pad a column sideways are dropped (the column stays, empty); spacers that add height between
+    blocks or rows are kept."""
     items = []
     for c in node.find_all(recursive=False):
         cls = c.get('class', [])
@@ -198,19 +238,26 @@ def layout(node, warnings):
             cols = []
             for col in c.find_all(recursive=False):
                 m = re.search(r'span-(\d+)', ' '.join(col.get('class', [])))
-                cols.append({'span': int(m.group(1)) if m else 12, 'items': layout(col, warnings)})
-            if not any(x['items'] for x in cols): cols = []
-            full = [x for x in cols if x['items']]
-            if len(full) == 1 and (full[0]['span'] == 12 or len(cols) == 1):
-                items.extend(full[0]['items'])
-            elif cols: items.append({'t': 'row', 'cols': cols})
+                span = int(m.group(1)) if m else 12
+                cols.append({'span': span, 'items': layout(col, warnings, width * span / 12)})
+            real = [x for x in cols if x['items'] and not only_space(x['items'])]
+            if not real:
+                # a row of nothing but space: keep its height as one spacer
+                h = max((sum(i['size'] for i in x['items']) for x in cols if x['items']), default=0)
+                if h: items.append({'t': 'spacer', 'size': h})
+                continue
+            for x in cols:
+                if only_space(x['items']): x['items'] = []
+                else:
+                    while x['items'] and x['items'][-1].get('t') == 'spacer': x['items'].pop()
+            if len(real) == 1 and (real[0]['span'] == 12 or len(cols) == 1):
+                items.extend(real[0]['items'])
+            else: items.append({'t': 'row', 'cols': cols})
         elif 'sqs-block' in cls:
-            b = block(c, warnings)
+            b = block(c, warnings, width)
             if b: items.append(b)
         elif 'col' in cls:
-            items.extend(layout(c, warnings))
-    # drop trailing/leading spacers that only padded Squarespace's grid
-    while items and items[-1].get('t') == 'spacer': items.pop()
+            items.extend(layout(c, warnings, width))
     return items
 
 def bg(node):
@@ -265,10 +312,14 @@ def convert(fname):
                 ex = a.select_one('.BlogList-item-excerpt')
                 if ex:
                     for r in ex.select('.BlogList-item-readmore'): r.decompose()
-                posts.append({'title': txt(a.select_one('.BlogList-item-title')),
-                              'url': link(a.select_one('.BlogList-item-title').get('href')),
+                ia = a.select_one('.BlogList-item-image a[href]') or a.select_one('.BlogList-item-readmore[href]')
+                item = {'title': txt(a.select_one('.BlogList-item-title')),
+                        'url': link(a.select_one('.BlogList-item-title').get('href'))}
+                # link posts: the title goes to the outside site, the photo and "Read More" to the post page
+                if ia and link(ia.get('href')) != item['url']: item['page'] = link(ia.get('href'))
+                posts.append(dict(item, **{
                               'image': photo(img.get('data-src')) if img else '',
-                              'excerpt': clean_html(ex) if ex else ''})
+                              'excerpt': clean_html(ex) if ex else ''}))
             page['posts'] = posts
             sections.append({'id': 'main', 'items': []})
         else:

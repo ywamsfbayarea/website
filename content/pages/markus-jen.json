@@ -22,7 +22,8 @@
          "src": "uploads/jen-and-markus-2020-3-5f41e1.jpg",
          "alt": "",
          "w": 3656,
-         "h": 2437
+         "h": 2437,
+         "ratio": 60.0
         },
         {
          "t": "row",
@@ -61,6 +62,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     }
    ]
   }

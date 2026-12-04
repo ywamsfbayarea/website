@@ -22,7 +22,8 @@
          "src": "uploads/timsvoboda-pic-e3c23b.jpg",
          "alt": "",
          "w": 1199,
-         "h": 800
+         "h": 800,
+         "ratio": 60.0
         },
         {
          "t": "row",
@@ -61,6 +62,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     }
    ]
   }

@@ -11,7 +11,7 @@ is used by non-developers, so nothing they type can break a page or add a script
 "code" block, which only administrators can change.
 Text, photos and buttons carry data-edit / data-edit-img hooks so the admin's Visual editor can edit them in place.
 """
-import hashlib, html, json, os, re, shutil, sys
+import urllib.parse, hashlib, html, json, os, re, shutil, sys
 from html.parser import HTMLParser
 from datetime import date
 
@@ -130,8 +130,16 @@ def img_tag(rel, alt='', sizes='100vw', cls='', edit='', lazy=True, extra=''):
 # ---------------------------------------------------------------- blocks
 def E(key): return ' data-edit="%s"' % esc(key) if key else ''
 
-def render_items(items, key, ctx, width=12):
-    return ''.join(render_item(it, '%s.%d' % (key, i), ctx, width) for i, it in enumerate(items or []))
+def render_items(items, key, ctx, width=12, top=False):
+    out = []
+    for i, it in enumerate(items or []):
+        h = render_item(it, '%s.%d' % (key, i), ctx, width)
+        # On the old site, text, buttons, quotes, forms and lines that ran the full width of a page sat in its middle
+        # two thirds; photos, maps and columns kept the full width.
+        if top and h and it.get('t') not in ('image', 'map', 'row', 'spacer'):
+            h = '<div class="nw">%s</div>' % h
+        out.append(h)
+    return ''.join(out)
 
 def render_item(it, key, ctx, width):
     t = it.get('t')
@@ -147,7 +155,9 @@ def render_item(it, key, ctx, width):
     if t == 'text':
         return '<div class="b b-text%s"%s>%s</div>' % (fl, E(key + '.html'), rich(it.get('html')))
     if t == 'spacer':
-        return '<div class="b b-spacer" style="--s:%d" aria-hidden="true"></div>' % max(1, min(int(it.get('size') or 1), 40))
+        try: size = float(it.get('size') or 1)
+        except (TypeError, ValueError): size = 1
+        return '<div class="b b-spacer" style="--s:%g" aria-hidden="true"></div>' % max(0.5, min(round(size * 2) / 2, 40))
     if t == 'line':
         return '<hr class="b b-line">'
     if t == 'button':
@@ -157,7 +167,14 @@ def render_item(it, key, ctx, width):
             fl, align, size, esc(url(it.get('url'))), E(key + '.text'), esc(it.get('text')))
     if t == 'image':
         sizes = '(max-width: 640px) 100vw, %dvw' % max(10, round(100 * width / 12))
-        im = img_tag(it.get('src'), it.get('alt'), sizes, edit=key + '.src')
+        extra = ''
+        try: ratio = float(it.get('ratio') or 0)
+        except (TypeError, ValueError): ratio = 0
+        if 5 <= ratio <= 400:  # cropped to a fixed shape, like Squarespace did (height as % of width)
+            try: fx, fy = [float(x) * 100 for x in str(it.get('focus') or '0.5,0.5').split(',')]
+            except ValueError: fx = fy = 50
+            extra = 'style="aspect-ratio:100/%g;object-fit:cover;object-position:%.0f%% %.0f%%"' % (ratio, fx, fy)
+        im = img_tag(it.get('src'), it.get('alt'), sizes, edit=key + '.src', extra=extra)
         if not im: return ''
         if it.get('link'):
             ext = ' target="_blank" rel="noopener"' if url(it['link']).startswith('http') else ''
@@ -171,12 +188,12 @@ def render_item(it, key, ctx, width):
     if t == 'map':
         try: lat, lng, z = float(it['lat']), float(it['lng']), int(it.get('zoom') or 12)
         except Exception: return ''
-        d = 180.0 / (2 ** z) * 1.2
-        bbox = '%.5f,%.5f,%.5f,%.5f' % (lng - d * 1.6, lat - d, lng + d * 1.6, lat + d)
-        src = 'https://www.openstreetmap.org/export/embed.html?bbox=%s&layer=mapnik&marker=%.6f,%.6f' % (bbox, lat, lng)
-        link = 'https://www.openstreetmap.org/?mlat=%.6f&mlon=%.6f#map=%d/%.6f/%.6f' % (lat, lng, z, lat, lng)
+        z = max(1, min(z, 20))
+        # no key needed for this embed; the old Squarespace map was a grey Google map too
+        src = 'https://maps.google.com/maps?q=%.6f,%.6f&z=%d&output=embed' % (lat, lng, z)
+        link = 'https://www.google.com/maps/search/?api=1&query=%.6f%%2C%.6f' % (lat, lng)
         h = max(250, min(int(it.get('size') or 12) * 35, 700))
-        return ('<div class="b b-map"><iframe title="Map: %s" src="%s" style="height:%dpx" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+        return ('<div class="b b-map"><iframe title="Map: %s" src="%s" style="height:%dpx" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
                 '<a class="map-link" href="%s" target="_blank" rel="noopener">View larger map</a></div>') % (esc(it.get('title') or 'location'), esc(src), h, esc(link))
     if t == 'form':
         ctx['forms'] += 1
@@ -240,8 +257,8 @@ def csp(st, has_code):
         'script-src ' + ' '.join(script),
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         'font-src https://fonts.gstatic.com',
-        "img-src 'self' data: blob: https://*.openstreetmap.org https://*.google-analytics.com https://*.googletagmanager.com",
-        "frame-src https://www.openstreetmap.org https://connect.clickandpledge.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
+        "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
+        "frame-src https://maps.google.com https://www.google.com https://connect.clickandpledge.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
         "connect-src 'self' %s https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com",
         "form-action 'self' https://connect.clickandpledge.com",
         "base-uri 'self'",
@@ -322,7 +339,7 @@ def shell(st, page, body, ctx, edit_file):
 # ---------------------------------------------------------------- page bodies
 def section_html(sec, key, ctx, page_type):
     bg = sec.get('background') or {}
-    items = render_items(sec.get('items'), key + '.items', ctx)
+    items = render_items(sec.get('items'), key + '.items', ctx, top=True)
     if photo_ok(bg.get('src')):
         focus = bg.get('focus') or '0.5,0.5'
         try: fx, fy = [float(x) * 100 for x in focus.split(',')]
@@ -333,6 +350,19 @@ def section_html(sec, key, ctx, page_type):
         return '<section class="sec sec-img" id="%s">%s<div class="sec-in">%s</div></section>' % (esc(sec.get('id')), im, items)
     return '<section class="sec" id="%s"><div class="sec-in">%s</div></section>' % (esc(sec.get('id')), items)
 
+SHARE = [('Facebook', 'https://www.facebook.com/sharer/sharer.php?u=%s'), ('Twitter', 'https://twitter.com/intent/tweet?url=%s'),
+         ('Tumblr', 'https://www.tumblr.com/share/link?url=%s'), ('Pinterest', 'https://www.pinterest.com/pin/create/link/?url=%s')]
+
+def post_footer(page, ctx):
+    """Share links and the previous/next post in the same place, as the old blog pages had."""
+    u = urllib.parse.quote(SITE_URL + page['path'], safe='')
+    share = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(f % u), n) for n, f in SHARE)
+    nav = ''
+    prev, nxt = (ctx.get('siblings') or {}).get(page['path'], (None, None))
+    if prev: nav += '<a class="pn-prev" href="%s"><span>Previous</span>%s</a>' % (esc(url(prev['url'])), esc(prev.get('title')))
+    if nxt: nav += '<a class="pn-next" href="%s"><span>Next</span>%s</a>' % (esc(url(nxt['url'])), esc(nxt.get('title')))
+    return '<div class="post-share" aria-label="Share">%s</div>%s' % (share, '<nav class="post-nav" aria-label="More posts">%s</nav>' % nav if nav else '')
+
 def body_for(page, ef, ctx):
     secs = page.get('sections') or []
     typ = page.get('type')
@@ -342,19 +372,22 @@ def body_for(page, ef, ctx):
         if typ in ('index',) or s.get('id') == 'intro':
             out.append(section_html(s, key, ctx, typ))
         elif typ == 'post':
-            out.append('<article class="post"><h1 class="post-title"%s>%s</h1><div class="post-body">%s</div></article>' % (
-                E(ef + '|heading'), esc(page.get('heading') or page.get('title')), render_items(s.get('items'), key + '.items', ctx)))
-        else:
-            out.append('<div class="content">%s</div>' % render_items(s.get('items'), key + '.items', ctx))
+            out.append('<article class="post"><h1 class="post-title"%s>%s</h1><div class="post-body">%s</div>%s</article>' % (
+                E(ef + '|heading'), esc(page.get('heading') or page.get('title')), render_items(s.get('items'), key + '.items', ctx),
+                post_footer(page, ctx)))
+        elif s.get('items') or typ != 'list':
+            out.append('<div class="content">%s</div>' % render_items(s.get('items'), key + '.items', ctx, top=True))
     if typ == 'list':
         cards = []
         for j, p in enumerate(page.get('posts') or []):
             k = '%s|posts.%d' % (ef, j)
             im = img_tag(p.get('image'), p.get('title'), '(max-width: 640px) 100vw, 33vw', edit=k + '.image')
+            # a "link post" sends its title to an outside site, and its photo and Read More to the post page
+            page_url = url(p.get('page') or p.get('url'))
             cards.append('<article class="card"><a class="card-img" href="%s">%s</a><a class="card-title" href="%s"%s>%s</a>'
                          '<div class="card-ex"%s>%s</div><a class="more" href="%s">Read More <span aria-hidden="true">&rarr;</span></a></article>' % (
-                esc(url(p.get('url'))), im, esc(url(p.get('url'))), E(k + '.title'), esc(p.get('title')),
-                E(k + '.excerpt'), rich(p.get('excerpt')), esc(url(p.get('url')))))
+                esc(page_url), im, esc(url(p.get('url'))), E(k + '.title'), esc(p.get('title')),
+                E(k + '.excerpt'), rich(p.get('excerpt')), esc(page_url)))
         out.append('<div class="content"><div class="cards">%s</div></div>' % ''.join(cards))
     return '\n'.join(out)
 
@@ -374,6 +407,14 @@ def main():
     v = file_hash(os.path.join(ROOT, 'assets', 'site.css'), os.path.join(ROOT, 'assets', 'site.js'))
     pages_dir = os.path.join(CONTENT, 'pages')
     sitemap = []
+    siblings = {}
+    for f in sorted(os.listdir(pages_dir)):
+        if not f.endswith('.json') or '--tag--' in f: continue
+        lp = json.load(open(os.path.join(pages_dir, f), encoding='utf-8'))
+        posts = [dict(p, url=p.get('page') or p.get('url')) for p in (lp.get('posts') or []) if p.get('url')] if lp.get('type') == 'list' else []
+        for i, p in enumerate(posts):
+            key = '/' + str(p['url']).strip('/') + '/'
+            siblings.setdefault(key, (posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None))
     for f in sorted(os.listdir(pages_dir)):
         if not f.endswith('.json'): continue
         page = json.load(open(os.path.join(pages_dir, f), encoding='utf-8'))
@@ -387,7 +428,7 @@ def main():
         page['path'] = path
         if page.get('type') not in PAGE_TYPES: page['type'] = 'page'
         ef = 'pages/' + f
-        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False}
+        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings}
         body = body_for(page, ef, ctx)
         doc = shell(st, page, body, ctx, ef)
         dest = os.path.join(OUT, path.strip('/'), 'index.html')

@@ -48,7 +48,7 @@
        "items": [
         {
          "t": "spacer",
-         "size": 1
+         "size": 7.5
         },
         {
          "t": "button",
@@ -59,7 +59,7 @@
         },
         {
          "t": "spacer",
-         "size": 1
+         "size": 7.5
         },
         {
          "t": "button",
@@ -87,7 +87,7 @@
        "items": [
         {
          "t": "spacer",
-         "size": 1
+         "size": 11.0
         },
         {
          "t": "button",

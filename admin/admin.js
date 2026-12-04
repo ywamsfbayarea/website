@@ -840,7 +840,7 @@
       F.link('link', 'Link when the photo is clicked (optional)', { full: true, hint: NAV_LINK_HINT }), { k: 'caption', l: 'Caption (optional)', t: 'rich', inline: true }],
     button: [F.text('text', 'Button text', { req: true }), F.link('url', 'Link', { req: true, hint: 'A page like /donate, a full https:// link, or mailto:name@example.org' }),
       { k: 'size', l: 'Size', t: 'select', opts: [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']] }, { k: 'align', l: 'Position', t: 'select', opts: [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']] }],
-    spacer: [{ k: 'size', l: 'Height (1 = small … 5 = large)', t: 'number' }],
+    spacer: [{ k: 'size', l: 'Height (1 = small … 5 = large; halves like 1.5 work too)', t: 'decimal' }],
     line: [],
     quote: [{ k: 'html', l: 'Quote', t: 'rich' }, F.text('source', 'Who said it (optional)', { full: true })],
     map: [F.text('title', 'Place name'), F.text('address', 'Address', { full: true }), { k: 'lat', l: 'Latitude', t: 'decimal', hint: 'e.g. 37.7749' }, { k: 'lng', l: 'Longitude', t: 'decimal', hint: 'e.g. -122.4194' }, { k: 'zoom', l: 'Zoom (1 = world, 18 = street)', t: 'number' }],

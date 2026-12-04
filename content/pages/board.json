@@ -28,7 +28,8 @@
              "src": "uploads/tim-and-karol-bay-area-sweaters-6bcd1a.jpg",
              "alt": "",
              "w": 3516,
-             "h": 3856
+             "h": 3856,
+             "ratio": 120.0
             }
            ]
           }
@@ -52,6 +53,10 @@
      ]
     },
     {
+     "t": "spacer",
+     "size": 3.0
+    },
+    {
      "t": "row",
      "cols": [
       {
@@ -66,7 +71,8 @@
          "src": "uploads/david-singh-photo-0f39bc.jpg",
          "alt": "",
          "w": 1125,
-         "h": 2000
+         "h": 2000,
+         "ratio": 120.0
         }
        ]
       },
@@ -84,6 +90,10 @@
        "items": []
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 2.5
     },
     {
      "t": "row",
@@ -106,7 +116,8 @@
              "src": "uploads/john-briggs-ed9ca1.jpg",
              "alt": "",
              "w": 342,
-             "h": 480
+             "h": 480,
+             "ratio": 120.0
             }
            ]
           }
@@ -119,7 +130,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h3><strong>John Briggs</strong></h3><p>John and Donna Briggs enjoy helping others discover the joy of knowing God and making Him known. With degrees in Education and Resource Conservation from the University of Montana, John and  Donna used their skills and callings to assist small organizations in realizing their very big dreams. Along the way, business opportunities added to their experience and management skills and led them to join Youth With A Mission of Montana in 1984. For the next 15 years, John and Donna served in a variety of roles necessary to develop a new ministry including the areas of communication and business administration. In 2000, John and Donna were literally called out of YWAM Montana and into Mission Builders International.  They have worked to build a team of volunteers who share a desire to know the Lord Jesus and serve Him wherever he leads. John and Donna are available to serve conferences and churches as they challenge and provide immediate placement for those interested in exploring ministry opportunities in the U.S., Canada, and 29 other nations. Their goal is to assist short-term volunteers to come alongside long-term missionaries in over 1,200 operating locations in more than 186 nations.</p>"
+         "html": "<h3><strong>John Briggs</strong></h3><p>John and Donna Briggs enjoy helping others discover the joy of knowing God and making Him known. With degrees in Education and Resource Conservation from the University of Montana, John and Donna used their skills and callings to assist small organizations in realizing their very big dreams. Along the way, business opportunities added to their experience and management skills and led them to join Youth With A Mission of Montana in 1984. For the next 15 years, John and Donna served in a variety of roles necessary to develop a new ministry including the areas of communication and business administration. In 2000, John and Donna were literally called out of YWAM Montana and into Mission Builders International. They have worked to build a team of volunteers who share a desire to know the Lord Jesus and serve Him wherever he leads. John and Donna are available to serve conferences and churches as they challenge and provide immediate placement for those interested in exploring ministry opportunities in the U.S., Canada, and 29 other nations. Their goal is to assist short-term volunteers to come alongside long-term missionaries in over 1,200 operating locations in more than 186 nations.</p>"
         }
        ]
       },
@@ -128,6 +139,10 @@
        "items": []
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 3.0
     },
     {
      "t": "row",
@@ -164,6 +179,10 @@
      ]
     },
     {
+     "t": "spacer",
+     "size": 3.0
+    },
+    {
      "t": "row",
      "cols": [
       {
@@ -187,7 +206,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h3><strong>Kirsten Markley</strong></h3><p>Inspirational senior leader with the ability to develop complex strategies and motivate cross-functional teams to endorse, adopt and execute on the vision. Passionate about increasing customer and business value through innovation and optimization. High degree of learning agility and business acumen. <br><br>I love the challenges that come with a career in consulting: discovering ways to improve and add value to different organizations, developing relationships with new people and helping ideas become reality - all driven by the opportunity to create more value for the customer.<br><br>I enjoy working in innovative, creative environments I am energized by cross-functional teamwork. I love the city I live in and I highly value the opportunity I have to serve and work in this community.</p>"
+         "html": "<h3><strong>Kirsten Markley</strong></h3><p>Inspirational senior leader with the ability to develop complex strategies and motivate cross-functional teams to endorse, adopt and execute on the vision. Passionate about increasing customer and business value through innovation and optimization. High degree of learning agility and business acumen.<br><br>I love the challenges that come with a career in consulting: discovering ways to improve and add value to different organizations, developing relationships with new people and helping ideas become reality - all driven by the opportunity to create more value for the customer.<br><br>I enjoy working in innovative, creative environments I am energized by cross-functional teamwork. I love the city I live in and I highly value the opportunity I have to serve and work in this community.</p>"
         }
        ]
       },
@@ -196,6 +215,10 @@
        "items": []
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 2.5
     },
     {
      "t": "row",
@@ -256,6 +279,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     }
    ]
   }

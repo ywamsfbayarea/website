@@ -92,6 +92,18 @@
      ]
     },
     {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
      "t": "row",
      "cols": [
       {

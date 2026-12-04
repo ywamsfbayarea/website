@@ -47,7 +47,8 @@
          "src": "uploads/36639421-1837383572990164-6927203986936168448-o-e3c8a0.jpg",
          "alt": "",
          "w": 1080,
-         "h": 720
+         "h": 720,
+         "ratio": 100.0
         }
        ]
       },
@@ -68,6 +69,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     },
     {
      "t": "row",
@@ -126,7 +131,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h3>Prayer Walk Santa Rosa &amp; Local Outreach</h3><h2>YWAM Santa Rosa</h2><p>If you are local to Santa Rosa, <strong>join us Monday and Thursday as we prayer walk the city.</strong>We are prayer walking every street in Santa Rosa. This is a great opportunity to stand in the gap and to see the city as God sees it.  We welcome others that would like to join us and Local Outreach information is available upon request.</p>"
+         "html": "<h3>Prayer Walk Santa Rosa &amp; Local Outreach</h3><h2>YWAM Santa Rosa</h2><p>If you are local to Santa Rosa, <strong>join us Monday and Thursday as we prayer walk the city.</strong> We are prayer walking every street in Santa Rosa. This is a great opportunity to stand in the gap and to see the city as God sees it. We welcome others that would like to join us and Local Outreach information is available upon request.</p>"
         },
         {
          "t": "button",

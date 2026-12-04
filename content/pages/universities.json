@@ -47,7 +47,8 @@
          "src": "uploads/shubham-sharan-z-fq3wbvfmu-unsplash-12437c.jpg",
          "alt": "",
          "w": 2500,
-         "h": 1875
+         "h": 1875,
+         "ratio": 100.0
         }
        ]
       },
@@ -68,6 +69,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     },
     {
      "t": "row",
@@ -103,6 +108,10 @@
      ]
     },
     {
+     "t": "spacer",
+     "size": 1
+    },
+    {
      "t": "row",
      "cols": [
       {
@@ -134,6 +143,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     }
    ]
   }

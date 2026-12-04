@@ -57,6 +57,7 @@
          "alt": "",
          "w": 182,
          "h": 182,
+         "ratio": 75.0,
          "link": "https://www.facebook.com/ywamsanfrancisco/",
          "caption": "<p>YWAM San Francisco, TTOC</p>"
         }
@@ -71,6 +72,7 @@
          "alt": "",
          "w": 165,
          "h": 165,
+         "ratio": 75.0,
          "link": "https://www.facebook.com/becausejusticematters/",
          "caption": "<p>Because Justice Matters, San Francisco</p>"
         }
@@ -90,6 +92,7 @@
          "alt": "",
          "w": 182,
          "h": 182,
+         "ratio": 75.0,
          "link": "https://www.facebook.com/YouthWithAMission/",
          "caption": "<p>YWAM International</p>"
         }
@@ -104,6 +107,7 @@
          "alt": "",
          "w": 183,
          "h": 183,
+         "ratio": 75.0,
          "link": "https://www.facebook.com/ywamFrontierMissions/",
          "caption": "<p>YWAM Frontier Missions</p>"
         }

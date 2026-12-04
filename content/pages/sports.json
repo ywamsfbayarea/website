@@ -70,6 +70,10 @@
      ]
     },
     {
+     "t": "spacer",
+     "size": 1
+    },
+    {
      "t": "row",
      "cols": [
       {
@@ -103,6 +107,10 @@
      ]
     },
     {
+     "t": "spacer",
+     "size": 1
+    },
+    {
      "t": "row",
      "cols": [
       {
@@ -122,7 +130,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h3>Skateboarding</h3><h2>San Francisco</h2><p>With over 40 hills in San Francisco the whole city is a skatepark! Skaters are a community with a passion to skate but often get involved in addictive lifestyles.  Do you want to reach skateboarders? Get in touch with us.</p>"
+         "html": "<h3>Skateboarding</h3><h2>San Francisco</h2><p>With over 40 hills in San Francisco the whole city is a skatepark! Skaters are a community with a passion to skate but often get involved in addictive lifestyles. Do you want to reach skateboarders? Get in touch with us.</p>"
         },
         {
          "t": "button",

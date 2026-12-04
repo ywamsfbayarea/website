@@ -71,6 +71,7 @@
          "alt": "",
          "w": 152,
          "h": 152,
+         "ratio": 75.0,
          "link": "https://www.instagram.com/ywamsf/",
          "caption": "<p>YWAM San Francisco, TTOC</p>"
         }
@@ -85,6 +86,7 @@
          "alt": "",
          "w": 164,
          "h": 164,
+         "ratio": 75.0,
          "link": "https://www.instagram.com/becausejusticematters/",
          "caption": "<p>Because Justice Matters</p>"
         }

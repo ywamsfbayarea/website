@@ -19,7 +19,8 @@
          "src": "uploads/unsplash-image-sv81ci088mq-745e53.jpg",
          "alt": "",
          "w": 2500,
-         "h": 1668
+         "h": 1668,
+         "ratio": 57.94
         },
         {
          "t": "row",

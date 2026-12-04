@@ -190,7 +190,12 @@
    "background": {
     "src": "uploads/36558242-1835543879840800-5821870342011879424-o-4783d0.jpg"
    },
-   "items": []
+   "items": [
+    {
+     "t": "spacer",
+     "size": 12.0
+    }
+   ]
   },
   {
    "id": "workshops-demos",
@@ -216,7 +221,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<p class=\"ta-center\">Youth With a Mission San Francisco Bay Area is a diverse family of ministries who seek to engage the cities of the Bay Area with a loving God. <br></p><p class=\"ta-center\">Our work focuses on the people, places and passions that are present in the Bay Area.</p>"
+         "html": "<p class=\"ta-center\">Youth With a Mission San Francisco Bay Area is a diverse family of ministries who seek to engage the cities of the Bay Area with a loving God.<br></p><p class=\"ta-center\">Our work focuses on the people, places and passions that are present in the Bay Area.</p>"
         }
        ]
       }
@@ -237,7 +242,8 @@
          "src": "uploads/sid-verma-bttaoeyx8ti-unsplash-8d7796.jpg",
          "alt": "",
          "w": 2500,
-         "h": 1403
+         "h": 1403,
+         "ratio": 69.99
         },
         {
          "t": "text",
@@ -340,7 +346,7 @@
     },
     {
      "t": "quote",
-     "html": "We’re not just co-laborers, <br>",
+     "html": "We’re not just co-laborers,<br>we’re family.",
      "source": ""
     }
    ]
@@ -350,7 +356,12 @@
    "background": {
     "src": "uploads/bay-area-staff-9ad7e2.jpg"
    },
-   "items": []
+   "items": [
+    {
+     "t": "spacer",
+     "size": 2
+    }
+   ]
   },
   {
    "id": "new-page-1",
@@ -462,6 +473,10 @@
        ]
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     }
    ]
   },
@@ -489,7 +504,7 @@
     },
     {
      "t": "text",
-     "html": "<p class=\"ta-center\"><em>Per IRS guidelines all contributions to Youth With A Mission San Francisco (Bay Area) are income tax deductible and made with the understanding that Youth With A Mission San Francisco (Bay Area) has complete discretion and control over the use of all donated funds.</em></p><p class=\"ta-center\"><em>We are thrilled to share that we have been financially accredited by national financial accountability organizations, the</em><a href=\"https://www.ywamsanfrancisco.org/s/Youth-With-A-Mission-San-Francisco.pdf\" target=\"_blank\" rel=\"noopener\"><em>Evangelical Council for Financial Accountability (ECFA)</em></a><em>and</em><a href=\"https://www.ywamsanfrancisco.org/s/Financial-Accreditation-Letter.pdf\" target=\"_blank\" rel=\"noopener\"><em>GuideStar</em></a><em>.</em></p><p class=\"ta-center\"><em>﻿</em></p><p class=\"ta-center\"><em>Please note: tax receipts are issued only for residents of the United States. Youth With A Mission San Francisco is a</em>501c3 Nonprofit Organization. Our TAX ID is #94-3218675</p>"
+     "html": "<p class=\"ta-center\"><em>Per IRS guidelines all contributions to Youth With A Mission San Francisco (Bay Area) are income tax deductible and made with the understanding that Youth With A Mission San Francisco (Bay Area) has complete discretion and control over the use of all donated funds.</em></p><p class=\"ta-center\"><em>We are thrilled to share that we have been financially accredited by national financial accountability organizations, the</em> <a href=\"https://www.ywamsanfrancisco.org/s/Youth-With-A-Mission-San-Francisco.pdf\" target=\"_blank\" rel=\"noopener\"><em>Evangelical Council for Financial Accountability (ECFA)</em></a> <em>and</em> <a href=\"https://www.ywamsanfrancisco.org/s/Financial-Accreditation-Letter.pdf\" target=\"_blank\" rel=\"noopener\"><em>GuideStar</em></a><em>.</em></p><p class=\"ta-center\"><em>﻿</em></p><p class=\"ta-center\"><em>Please note: tax receipts are issued only for residents of the United States. Youth With A Mission San Francisco is a</em> 501c3 Nonprofit Organization. Our TAX ID is #94-3218675</p>"
     },
     {
      "t": "row",
@@ -552,6 +567,10 @@
        "items": []
       }
      ]
+    },
+    {
+     "t": "spacer",
+     "size": 1
     }
    ]
   },
