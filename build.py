@@ -225,7 +225,7 @@ def render_item(it, key, ctx, width):
     return ''
 
 # ---------------------------------------------------------------- page shell
-FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap'
 
 def nav_html(st, cls):
     out = []
@@ -307,12 +307,15 @@ def shell(st, page, body, ctx, edit_file):
 {analytics}</head>
 <body class="{body_cls}" data-form-service="{service}">
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <div class="topbar"><div class="tagline" data-edit="settings.json|tagline">{tagline}</div></div>
+<div class="head-wrap{wrap_cls}">
 <header class="head{head_cls}">
 <a class="brand" href="{home}" aria-label="{site} home">{logo}</a>
 {nav}
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
+</div>
 <div class="mobile-menu" id="mobile-menu" hidden>
 <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
 {mnav}
@@ -324,6 +327,7 @@ def shell(st, page, body, ctx, edit_file):
 <nav class="foot-links" aria-label="Social">{foot_links}</nav>
 {note}<p class="copy">&copy; {year} {site}</p>
 </footer>
+<button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
 </body>
 </html>
 '''.format(csp=esc(csp(st, ctx.get('code'))), full=esc(full), desc=esc(desc), canon=esc(canon), title=esc(title),
@@ -332,7 +336,7 @@ def shell(st, page, body, ctx, edit_file):
            edit_file=esc(edit_file), favicon=esc(asset(st.get('favicon') or 'assets/favicon.png')), fonts=FONTS,
            css=esc(asset('assets/site.css?v=' + ctx['v'])), js=esc(asset('assets/site.js?v=' + ctx['v'])), analytics=analytics,
            body_cls=('home' if is_home else 'type-' + (page.get('type') if page.get('type') in PAGE_TYPES else 'page')) + (' has-hero' if hero else ''), service=service,
-           tagline=esc(st.get('tagline')), head_cls=' over' if hero else '', home=esc(asset('')), site=esc(site),
+           tagline=esc(st.get('tagline')), head_cls=' over' if hero else '', wrap_cls=' over-wrap' if hero else '', home=esc(asset('')), site=esc(site),
            logo=img_tag(logo, site + ' logo', '180px', 'logo', 'settings.json|logo', lazy=False) if logo else esc(site),
            nav=nav_html(st, 'nav'), mnav=nav_html(st, 'mnav'), body=body, foot_links=foot_links, note=note, year=date.today().year)
 

@@ -22,7 +22,7 @@ links the Bay Area site already had; they're fine.
 | `content/redirects.json` | Old addresses → new pages (Squarespace URL mappings, menu folder addresses) |
 | `content/uploads/` | Photos (originals). The build makes 800/1600px copies in `_cache/` |
 | `build.py` | The generator: content → `_site/` (HTML, sitemap, robots, 404, redirect pages) |
-| `assets/site.css`, `assets/site.js` | All styles; phone menu, menu folders, contact forms |
+| `assets/site.css`, `assets/site.js` | All styles; phone menu, menu folders, contact forms, motion (reveals, parallax, 3D tilt, sticky header) |
 | `admin/` | The admin page (pure JS), adapted from the SF site |
 | `service/` | Sign-in/approval service (Cloudflare Worker + D1) and the contact-form mailer (`POST /form`) |
 | `tools/import_squarespace.py` | One-time import from the saved Squarespace pages (don't re-run after editing starts: it overwrites content/) |
@@ -70,12 +70,23 @@ Needs Python 3 + Pillow (`pip install pillow`) and BeautifulSoup only for the im
 
 ## Look
 
-Matches the old Squarespace "Brine" design: EB Garamond (stand-in for Adobe Garamond Pro) for text and headings,
-Barlow Condensed (stand-in for DIN Condensed) for menu, labels, `h2` and buttons. h1 70px bold; h2 14px uppercase label;
-body 18px/1.8; black top bar (#131516) with the tagline; 178px white header with logo left and menu right.
-Spacing copies Squarespace's grid: 80px page padding, every block 17px above and below, 34px column gutters,
-120px around home sections (200px for photo bands), p margins 18px, h1/h3 15px, h2 15px/11.62px. Place lists are a 4-column grid
-under a 278px photo band; post titles 52px bold.
+Keeps the old site's colours (black #131516, white, greys, #e8e8e8 lines) and its Squarespace grid, with a newer type pair:
+**Fraunces** (headings, quotes, titles, phone menu) and **Inter** (text, menus, labels, buttons), both from Google Fonts
+(`FONTS` in build.py; the CSS variables are `--display` and `--sans`). h1 70px Fraunces 600; h2 is a 12px uppercase Inter label;
+body Inter 17px/1.75; black top bar with the tagline; 178px white header (140px on tablets) that turns into an 80px frosted bar
+once you scroll past it.
+Spacing follows Squarespace's grid: 80px page padding (56/40/28/20 on smaller screens), every block 17px above and below,
+34px column gutters, 120px around home sections (200px for photo bands), p margins 18px. Place lists are a 4-column grid
+(3 / 2 / 1 on smaller screens) under a 340px photo band.
+
+Motion lives in `assets/site.js` and the end of `assets/site.css`, no libraries:
+blocks rise in as they scroll into view (columns one after another), photos come forward out of 3D space, photo bands drift
+slower than the page (parallax), the home page's first photo settles slowly and its words follow the mouse a little, photos in
+columns and place cards tilt in 3D under the mouse with a soft light, buttons fill on hover, menus fold down in 3D, a progress
+line runs along the top, a back-to-top button appears, and pages cross-fade (cross-document view transitions).
+It only runs when site.js adds `.motion` to `<html>`: never with "reduce motion" switched on, never in the admin's editor
+(`?edit=1` adds `.is-editing` and shows everything still), and nothing is hidden if scripts don't run.
+Breakpoints: 1200, 1024 (tablet landscape), 860 (phone menu; rows of 4+ columns wrap two to a line), 640 (columns stack).
 Squarespace's own template code was **not** copied; the CSS is written from scratch.
 
 ## Rules
