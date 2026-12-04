@@ -12,7 +12,8 @@ Squarespace keeps running until step 6, so nothing visible changes before then.
    `https://ywamsfbayarea.github.io/website/` work and keep it out of Google. (The admin page only works on the real domain.)
 
 ## 2. Sign-in service (Cloudflare) and email (Resend)
-Follow `service/README.md` (about 30 minutes). At the end you have the service address, e.g.
+Done Dec 3 2026: the service is at https://ywamsfbayarea-admin.ywamsfbayarea.workers.dev (Cloudflare account set up,
+GitHub secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID added). Its own secrets and email: `service/README.md` steps 3–4. Was:
 `https://ywamsfbayarea-admin.<name>.workers.dev`.
 
 ## 3. Connect the admin page and the forms to the service

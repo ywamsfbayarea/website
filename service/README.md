@@ -54,9 +54,8 @@ Deploying again never removes these secrets.
 1. Sign up at https://resend.com → **Domains → Add domain** → `ywamsfbayarea.org`.
 2. Resend shows three or four DNS records (on `send.ywamsfbayarea.org` and `resend._domainkey`).
    They don't touch your existing email records (MX), so email to your current addresses keeps working.
-3. At your domain's DNS provider (today the domain is managed at Squarespace: Settings → Domains → ywamsfbayarea.org →
-   DNS settings; if the domain moves, use the new provider) → **Add record** for each one, copying the type, name and
-   value exactly. Back in Resend press **Verify** (it can take up to an hour).
+3. At your domain's DNS provider (GoDaddy: My Products → ywamsfbayarea.org → **DNS**) → **Add record** for each one,
+   copying the type, name and value exactly. Back in Resend press **Verify** (it can take up to an hour).
 4. Resend → **API Keys → Create API key**, permission "Sending access", domain `ywamsfbayarea.org`.
    Copy it and paste it into the Worker's `RESEND_KEY` secret (step 3).
 
