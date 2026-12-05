@@ -1,5 +1,8 @@
 # Launching the new ywamsfbayarea.org
 
+**Status Dec 4 2026:** GitHub Pages custom domain set to ywamsfbayarea.org, SITE_BASE/INDEXING removed, service switched to the
+real domain (step 6.1 and 6.3 done). Left: the GoDaddy DNS change (6.2), Enforce HTTPS (6.4), domain verification (6.5), step 7.
+
 Squarespace keeps running until step 6, so nothing visible changes before then.
 **Never paste a key or token into a chat or an email**: each one goes only into the box named here.
 
