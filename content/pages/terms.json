@@ -1,0 +1,21 @@
+{
+ "path": "/terms/",
+ "title": "Terms of use",
+ "description": "The terms for using the YWAM San Francisco Bay Area website: our content, links, donations and changes.",
+ "type": "page",
+ "sections": [
+  {
+   "id": "main",
+   "items": [
+    {
+     "t": "spacer",
+     "size": 1
+    },
+    {
+     "t": "text",
+     "html": "<h2>Terms</h2><h1>Terms of use</h1><p><em>Last updated: December 14, 2026</em></p><p>These terms apply to your use of the YWAM San Francisco Bay Area website (ywamsfbayarea.org). By using the website you agree to them.</p><h3>Our content</h3><p>The words, photos, logos and other material on this website belong to YWAM San Francisco Bay Area or to the people who made them (some photos are by photographers on Unsplash), unless a page says otherwise. You’re welcome to share links to any page and to quote short passages with credit. Please ask us before reusing photos, logos or longer passages.</p><h3>Information on the website</h3><p>We work to keep this website accurate and up to date, but we can’t promise that everything on it is complete or current. Details of schools, outreaches, events and opportunities can change, so please <a href=\"/contact-us\">contact us</a> before making plans that depend on them.</p><h3>Using the website</h3><p>Please don’t misuse the website: for example, by trying to break it, get into parts of it you’re not meant to use, or send spam through its forms.</p><h3>Donations</h3><p>Donations made through the <a href=\"/donate\">Donate</a> page are processed by Click &amp; Pledge. If you have a question about a gift, please <a href=\"/contact-us\">contact us</a>.</p><h3>Links to other websites</h3><p>This website links to websites run by others, including other YWAM ministries. We aren’t responsible for their content.</p><h3>Privacy</h3><p>Our <a href=\"/privacy\">privacy policy</a> explains what information the website collects and how it’s used.</p><h3>Changes</h3><p>We may update these terms from time to time; the date at the top shows when they last changed. Questions? Please <a href=\"/contact-us\">contact us</a>.</p>"
+    }
+   ]
+  }
+ ]
+}

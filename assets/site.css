@@ -247,7 +247,25 @@ blockquote { margin: 0; }
 .req { color: #8a8a8a; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-msg { margin-top: 14px; font-size: 16px; }
-.form-msg.bad { color: #b00020; }
+.form-msg:empty { display: none; }
+.form-msg.bad { color: #b00020; font-weight: 500; }
+/* form problems: a red border and a short message right under the field */
+.b-form .bad > input, .b-form .bad > textarea, .b-form input[aria-invalid="true"], .b-form textarea[aria-invalid="true"] { border-color: #b00020; background: #fff8f8; }
+.b-form input[aria-invalid="true"]:focus, .b-form textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(176, 0, 32, .12); }
+.ff-err { display: block; margin-top: 7px; color: #b00020; font: 500 13.5px/1.4 var(--sans); }
+.ff-err::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 7px; border-radius: 50%;
+  background: #b00020; color: #fff; font: 700 11px/1 var(--sans); vertical-align: 1px; }
+/* sending: a small spinner in the button */
+.btn.busy { cursor: progress; padding-left: 52px; opacity: .85; }
+.btn.busy::after { content: ""; position: absolute; left: 22px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* sent: the form makes way for a thank-you */
+.form-done { padding: 40px 36px; background: var(--soft); border-left: 3px solid var(--head); outline: none; animation: rise .6s var(--ease-out) both; }
+.form-done h3 { font: 600 34px/1.15 var(--display); margin: 0 0 12px; }
+.form-done p { margin: 0 0 22px; }
+.btn-ghost { background: transparent; color: var(--head); border: 1.5px solid var(--head); }
+.btn-ghost:hover { color: #fff; }
 
 /* ---------- blog-style lists (Places pages) */
 .type-list .sec-img { padding: 0; height: 340px; }
@@ -290,6 +308,25 @@ blockquote { margin: 0; }
 .foot-links a:hover { color: #fff; background: var(--head); border-color: var(--head); transform: translateY(-2px); }
 .foot-note, .copy { color: #555f61; font-size: 14px; }
 .copy { margin: 0; }
+.copy a, .foot-contact a { color: inherit; text-underline-offset: 3px; }
+.foot-contact { font-style: normal; color: #333738; font-size: 15px; line-height: 1.7; margin: 0 0 14px; }
+.foot-contact .dot { margin: 0 8px; color: #9aa0a2; }
+/* placeholder while a photo loads */
+img.ld { background: linear-gradient(100deg, #eef0f0 30%, #f7f8f8 50%, #eef0f0 70%) 0 0 / 300% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.sec-img > img.ld { animation: none; background: var(--head); }
+/* phones: quick buttons that stay at the bottom of the screen once the page has scrolled */
+.mcta { display: none; }
+/* cookie choice (only shown when Google Analytics is switched on in the admin) */
+.cookie { position: fixed; z-index: 80; left: 20px; bottom: 20px; max-width: 420px; padding: 22px 24px; background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .35); font-size: 15px; line-height: 1.55; }
+.cookie p { margin: 0 0 16px; }
+.cookie a { color: inherit; }
+.cookie .row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.cookie .btn { padding: 12px 20px; }
+@media (max-width: 640px) { .cookie { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+.nf-links { columns: 3 200px; padding-left: 1.1em; }
+.nf-links li { margin: 0 0 6px; break-inside: avoid; }
 .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
   background: var(--head); color: #fff; font: 400 20px/1 var(--sans); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
   opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none; transition: opacity .35s, transform .45s var(--ease-out); }
@@ -412,7 +449,18 @@ blockquote { margin: 0; }
   .row:has(> .col:not(:empty) ~ .col:not(:empty) ~ .col:not(:empty) ~ .col:not(:empty)) > .col { flex: 0 0 50%; max-width: 50%; }
   .b-image.lay-collage img { width: 100%; }
   .b-image.lay-collage figcaption { position: relative; left: auto; top: auto; margin: -40px 24px 0; padding: 24px 28px; }
-  .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+  .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; transition: opacity .35s, transform .45s var(--ease-out), bottom .45s var(--ease-out); }
+  .mcta { display: flex; gap: 8px; position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 6px;
+    background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(0, 0, 0, .06); border-radius: 999px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .4);
+    transform: translateY(calc(100% + 30px)); transition: transform .45s var(--ease-out); }
+  .show-cta .mcta { transform: none; }
+  .typing .mcta, .is-editing .mcta { transform: translateY(calc(100% + 30px)); }
+  .mcta-btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 999px;
+    font: 600 12px/1.1 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-align: center; text-decoration: none; color: var(--head); }
+  .mcta-main { background: var(--head); color: #fff; }
+  .show-cta:not(.typing) .to-top { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .cookie { bottom: 84px; }
   .scroll-cue { bottom: 22px; }
 }
 @media (max-width: 640px) {
@@ -434,6 +482,7 @@ blockquote { margin: 0; }
   .foot { padding: 48px var(--pad) 40px; }
   .post-nav a { font-size: 18px; }
 }
+@media (max-width: 860px) { body:has(.mcta) .foot { padding-bottom: 110px; } }
 @media (hover: none) { .tilt { transform: none !important; } .tilt::after { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

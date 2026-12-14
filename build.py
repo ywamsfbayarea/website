@@ -21,9 +21,9 @@ OUT = os.path.join(ROOT, os.environ.get('OUT', '_site'))
 BASE = os.environ.get('BASE', '/')
 SITE_URL = os.environ.get('SITE_URL', 'https://ywamsfbayarea.org').rstrip('/')
 INDEXING = os.environ.get('INDEXING', '1') == '1'
-SIZES = (800, 1600)
+SIZES = (800, 1600, 2400)
 PAGE_TYPES = ('index', 'page', 'list', 'post')
-RESERVED = {'admin', 'assets', 'uploads', '404', 'sitemap.xml', 'robots.txt'}  # resized photo copies made for phones and normal screens
+RESERVED = {'admin', 'assets', 'uploads', '404', 'sitemap.xml', 'robots.txt', 'favicon.ico', 'site.webmanifest'}  # resized photo copies made for phones and normal screens
 
 def esc(s): return html.escape(str(s or ''), quote=True)
 
@@ -84,8 +84,16 @@ def plain(s): return re.sub(r'<[^>]+>', '', str(s or ''))
 
 # ---------------------------------------------------------------- photos
 PHOTO_INFO = {}
+def _opaque(im):
+    if im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info):
+        return im.convert('RGBA').getchannel('A').getextrema()[0] == 255
+    return True
+
 def photo_variants(rel):
-    """uploads/x.jpg -> list of (url, width) incl. resized copies; made once and cached in _cache/."""
+    """uploads/x.jpg -> list of (url, width): copies 800/1600/2400px wide, made once and cached in _cache/.
+    Phones get the 800px copy, normal screens 1600, large sharp screens 2400. Photos are never sent at their full
+    camera size: an original is only offered when no copy is close to its width, and then re-compressed when that
+    saves space. Photos saved as PNG without any transparency (screenshots, exports) become JPEGs, which are far smaller."""
     if rel in PHOTO_INFO: return PHOTO_INFO[rel]
     src = os.path.join(CONTENT, rel)
     out = []
@@ -93,21 +101,44 @@ def photo_variants(rel):
         try:
             from PIL import Image
             im = Image.open(src); w, h = im.size
-            for size in SIZES:
-                if w <= size * 1.15: continue
-                name = 'w%d/%s' % (size, os.path.basename(rel))
+            base = os.path.basename(rel)
+            if base.lower().endswith('.png') and os.path.getsize(src) > 150000 and _opaque(im):
+                base = base[:-4] + '.jpg'
+
+            def copy(folder, size):
+                name = '%s/%s' % (folder, base)
                 cache = os.path.join(ROOT, '_cache', name)
                 if not os.path.exists(cache) or os.path.getmtime(cache) < os.path.getmtime(src):
                     os.makedirs(os.path.dirname(cache), exist_ok=True)
-                    small = im.copy(); small.thumbnail((size, size * 4))
-                    if cache.lower().endswith(('.jpg', '.jpeg')): small.convert('RGB').save(cache, quality=82, optimize=True, progressive=True)
+                    small = im.copy()
+                    if size < w: small.thumbnail((size, size * 4), Image.LANCZOS)
+                    if cache.lower().endswith(('.jpg', '.jpeg')):
+                        small.convert('RGB').save(cache, quality=80, optimize=True, progressive=True)
+                    elif cache.lower().endswith('.webp'): small.save(cache, quality=80, method=6)
                     else: small.save(cache, optimize=True)
-                out.append(('uploads/' + name, size))
-            out.append((rel, w))
+                return 'uploads/' + name, cache
+
+            for size in SIZES:
+                if w <= size * 1.15: continue
+                out.append((copy('w%d' % size, size)[0], size))
+            if w <= SIZES[-1] * 1.15:  # no copy close to the photo's own width: offer it, smaller if that helps
+                u, cache = (copy('wfull', w) if os.path.getsize(src) > 250000 else (rel, src))
+                out.append((u, w) if os.path.getsize(cache) < os.path.getsize(src) * 0.9 else (rel, w))
         except Exception as e:
             print('photo problem', rel, e, file=sys.stderr)
     PHOTO_INFO[rel] = out
     return out
+
+SIZE_INFO = {}
+def photo_size(rel):
+    """(width, height) of an uploaded photo, or None."""
+    if rel not in SIZE_INFO:
+        try:
+            from PIL import Image
+            SIZE_INFO[rel] = Image.open(os.path.join(CONTENT, photo_ok(rel))).size
+        except Exception:
+            SIZE_INFO[rel] = None
+    return SIZE_INFO[rel]
 
 def photo_ok(rel):
     rel = str(rel or '')
@@ -118,8 +149,10 @@ def img_tag(rel, alt='', sizes='100vw', cls='', edit='', lazy=True, extra=''):
     if not rel: return ''
     v = photo_variants(rel)
     srcset = ', '.join('%s %dw' % (esc(asset(u)), w) for u, w in v) if len(v) > 1 else ''
-    best = next((u for u, w in v if w >= 1600), rel)
+    best = next((u for u, w in v if w >= 1600), v[-1][0] if v else rel)
     a = ['src="%s"' % esc(asset(best)), 'alt="%s"' % esc(alt)]
+    wh = photo_size(rel)
+    if wh: a.append('width="%d" height="%d"' % wh)  # the browser keeps the photo's space while it loads
     if srcset: a += ['srcset="%s"' % srcset, 'sizes="%s"' % sizes]
     if cls: a.append('class="%s"' % cls)
     if lazy: a.append('loading="lazy" decoding="async"')
@@ -236,6 +269,65 @@ def render_item(it, key, ctx, width):
         return '<div class="b b-code">%s</div>' % h
     return ''
 
+
+# ---------------------------------------------------------------- page details for Google and sharing
+def _walk(items):
+    for it in items or []:
+        if not isinstance(it, dict): continue
+        if it.get('t') == 'row':
+            for c in it.get('cols') or []: yield from _walk(c.get('items'))
+        else: yield it
+
+def _clip(t, n=155):
+    t = re.sub(r'\s+', ' ', t).strip()
+    if len(t) <= n: return t
+    return t[:n].rsplit(' ', 1)[0].rstrip(' ,;:.-–—') + '…'
+
+def auto_description(page):
+    """A page with no description of its own uses its first real paragraph (the page's own words, shortened),
+    so every page has one for Google and link previews. A description typed in the admin always wins."""
+    paras = []
+    for sec in page.get('sections') or []:
+        for it in _walk(sec.get('items')):
+            if it.get('t') in ('text', 'quote'):
+                for m in re.findall(r'<p[^>]*>(.*?)</p>', str(it.get('html') or ''), re.S) or [str(it.get('html') or '')]:
+                    t = html.unescape(plain(re.sub(r'<br\s*/?>', ' ', m))).strip()
+                    if t: paras.append(t)
+            elif it.get('t') == 'image' and it.get('caption'):
+                t = html.unescape(plain(re.sub(r'</(p|h\d)>', '. ', str(it['caption'])))).strip()
+                if len(t) >= 70: paras.append(t)
+    for minimum in (70, 35):
+        for t in paras:
+            if len(t) >= minimum: return _clip(t)
+    # a page of links (places, social accounts): its title and what it links to
+    labels = [p.get('title') for p in page.get('posts') or [] if p.get('title')]
+    for sec in page.get('sections') or []:
+        for it in _walk(sec.get('items')):
+            t = it.get('text') if it.get('t') == 'button' else html.unescape(plain(re.sub(r'</(p|h\d)>', '|', str(it.get('caption') or '')))).split('|')[0] if it.get('t') == 'image' else ''
+            t = re.sub(r'\s+', ' ', t or '').strip()
+            if t and t.lower() != str(page.get('title') or '').lower() and t not in labels: labels.append(t)
+    if labels:
+        title = str(page.get('title') or '')
+        return _clip('%s: %s.' % (title[:1].upper() + title[1:], ', '.join(labels)))
+    return ''
+
+def first_photo(page):
+    for sec in page.get('sections') or []:
+        if photo_ok((sec.get('background') or {}).get('src')): return sec['background']['src'], ''
+        for it in _walk(sec.get('items')):
+            if it.get('t') == 'image' and photo_ok(it.get('src')):
+                sz = photo_size(it['src'])
+                if not sz or min(sz) >= 200: return it['src'], it.get('alt') or ''  # not small logos and icons
+    for p in page.get('posts') or []:
+        if photo_ok(p.get('image')): return p['image'], p.get('title') or ''
+    return '', ''
+
+def share_url(rel):
+    """The copy of a photo to use in link previews: about 1600px wide, never the full-size original."""
+    v = photo_variants(rel)
+    best = next((u for u, w in v if w >= 1200), v[-1][0] if v else rel)
+    return SITE_URL + '/' + best
+
 # ---------------------------------------------------------------- page shell
 FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap'
 
@@ -279,11 +371,15 @@ def csp(st, has_code):
 def shell(st, page, body, ctx, edit_file):
     title = page.get('title') or ''
     site = st.get('site_title') or 'YWAM San Francisco Bay Area'
-    full = site if page['path'] == '/' else '%s — %s' % (title, site)
-    desc = page.get('description') or st.get('description') or ''
+    tab = title[:1].upper() + title[1:]
+    if ctx.get('parent_title'): tab = '%s · %s' % (tab, ctx['parent_title'])  # several pages share this title
+    full = site if page['path'] == '/' else '%s — %s' % (tab, site)
+    desc = page.get('description') or auto_description(page) or st.get('description') or ''
     canon = SITE_URL + page['path']
     logo = photo_ok(st.get('logo'))
-    share = photo_ok(page.get('share_image') or st.get('share_image') or st.get('logo'))
+    share, share_alt = photo_ok(page.get('share_image')), ''
+    if not share: share, share_alt = first_photo(page)
+    share = photo_ok(share) or photo_ok(st.get('share_image')) or logo
     is_home = page['path'] == '/'
     secs = page.get('sections') or [{}]
     hero = is_home or bool(photo_ok((secs[0].get('background') or {}).get('src')))
@@ -291,7 +387,7 @@ def shell(st, page, body, ctx, edit_file):
     if st.get('analytics_cloudflare_token'):
         analytics += '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % esc(re.sub(r'[^A-Za-z0-9]', '', st['analytics_cloudflare_token']))
     if st.get('analytics_ga4_id'):
-        analytics += '<script defer src="%s" data-ga="%s"></script>' % (esc(asset('assets/ga.js')), esc(re.sub(r'[^A-Za-z0-9-]', '', st['analytics_ga4_id'])))
+        analytics += '<script defer src="%s" data-ga="%s" data-privacy="%s"></script>' % (esc(asset('assets/ga.js?v=' + ctx['v'])), esc(re.sub(r'[^A-Za-z0-9-]', '', st['analytics_ga4_id'])), esc(url('/privacy')))
     foot_links = ''.join('<a href="%s"%s>%s</a>' % (esc(url(l.get('url'))), E('settings.json|footer_links.%d.label' % i), esc(l.get('label')))
                          for i, l in enumerate(st.get('footer_links') or []))
     note = '<div class="foot-note"%s>%s</div>' % (E('settings.json|footer_note'), rich(st['footer_note'])) if st.get('footer_note') else ''
@@ -304,13 +400,19 @@ def shell(st, page, body, ctx, edit_file):
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <title>{full}</title>
 <meta name="description" content="{desc}">
-{robots}<link rel="canonical" href="{canon}">
+{robots}{canon_tag}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
-{og_image}<meta name="edit-file" content="{edit_file}">
-<link rel="icon" href="{favicon}">
+<meta property="og:site_name" content="{site}">
+{og_image}<meta name="twitter:card" content="{card}">
+<meta name="edit-file" content="{edit_file}">
+<link rel="icon" href="{icon_ico}" sizes="32x32">
+<link rel="icon" href="{icon_png}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{icon_apple}">
+<link rel="manifest" href="{manifest}">
+<meta name="theme-color" content="#131516">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{fonts}">
@@ -337,20 +439,70 @@ def shell(st, page, body, ctx, edit_file):
 </main>
 <footer class="foot">
 <nav class="foot-links" aria-label="Social">{foot_links}</nav>
-{note}<p class="copy">&copy; {year} {site}</p>
+{contact}{note}<p class="copy">&copy; {year} {site}{legal}</p>
 </footer>
-<button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
+{mcta}<button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
 </body>
 </html>
 '''.format(csp=esc(csp(st, ctx.get('code'))), full=esc(full), desc=esc(desc), canon=esc(canon), title=esc(title),
-           robots='' if INDEXING else '<meta name="robots" content="noindex">\n',
-           og_image=('<meta property="og:image" content="%s">\n' % esc(SITE_URL + '/' + share)) if share else '',
-           edit_file=esc(edit_file), favicon=esc(asset(st.get('favicon') or 'assets/favicon.png')), fonts=FONTS,
+           robots='' if INDEXING and not page.get('noindex') else '<meta name="robots" content="noindex">\n',
+           og_image=(('<meta property="og:image" content="%s">\n' % esc(share_url(share))) +
+                     ('<meta property="og:image:alt" content="%s">\n' % esc(share_alt) if share_alt else '')) if share else '',
+           canon_tag='' if page['path'] == '/404/' else '<link rel="canonical" href="%s">\n' % esc(canon),
+           card='summary_large_image' if share and share != logo else 'summary',
+           edit_file=esc(edit_file), icon_ico=esc(asset('favicon.ico')), icon_png=esc(asset('icon-192.png')),
+           icon_apple=esc(asset('apple-touch-icon.png')), manifest=esc(asset('site.webmanifest')), fonts=FONTS,
+           contact=contact_html(st), legal=''.join(' · <a href="%s">%s</a>' % (esc(url(u)), esc(n)) for n, u in ctx.get('legal') or []),
+           mcta=mobile_cta(st, page),
            css=esc(asset('assets/site.css?v=' + ctx['v'])), js=esc(asset('assets/site.js?v=' + ctx['v'])), analytics=analytics,
            body_cls=('home' if is_home else 'type-' + (page.get('type') if page.get('type') in PAGE_TYPES else 'page')) + (' has-hero' if hero else ''), service=service,
            tagline=esc(st.get('tagline')), head_cls=' over' if hero else '', wrap_cls=' over-wrap' if hero else '', home=esc(asset('')), site=esc(site),
            logo=img_tag(logo, site + ' logo', '180px', 'logo', 'settings.json|logo', lazy=False) if logo else esc(site),
            nav=nav_html(st, 'nav'), mnav=nav_html(st, 'mnav'), body=body, foot_links=foot_links, note=note, year=date.today().year)
+
+
+def contact_html(st):
+    """Email, phone and postal address in the footer of every page (Admin → Menu & footer). Empty ones are left out."""
+    bits = []
+    em = str(st.get('contact_email') or '').strip()
+    if re.match(r'^[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}$', em):
+        bits.append('<a href="mailto:%s"%s>%s</a>' % (esc(em), E('settings.json|contact_email'), esc(em)))
+    ph = str(st.get('contact_phone') or '').strip()
+    if ph: bits.append('<a href="tel:%s"%s>%s</a>' % (esc(re.sub(r'[^0-9+]', '', ph)), E('settings.json|contact_phone'), esc(ph)))
+    ad = str(st.get('contact_address') or '').strip()
+    if ad: bits.append('<span%s>%s</span>' % (E('settings.json|contact_address'), '<br>'.join(esc(x) for x in ad.splitlines() if x.strip())))
+    bits.append('<a href="%s">Contact us</a>' % esc(url('/contact-us')))
+    return '<address class="foot-contact">%s</address>\n' % ' <span class="dot" aria-hidden="true">·</span> '.join(bits)
+
+def mobile_cta(st, page):
+    """The buttons that stay at the bottom of the screen on phones (Admin → Menu & footer). None on the page they lead to."""
+    here = url(page.get('path') or '/')
+    links = [(l.get('label'), url(l.get('url'))) for l in (st.get('mobile_buttons') or []) if l.get('label') and l.get('url')][:2]
+    links = [(n, u) for n, u in links if u != here]
+    if not links: return ''
+    return '<nav class="mcta" aria-label="Quick links">%s</nav>\n' % ''.join(
+        '<a class="mcta-btn%s" href="%s"%s>%s</a>' % (' mcta-main' if i == len(links) - 1 else '', esc(u),
+                                                     E('settings.json|mobile_buttons.%d.label' % i), esc(n)) for i, (n, u) in enumerate(links))
+
+def make_icons(st):
+    """favicon.ico, the home-screen icons and site.webmanifest, all made from the logo (or a separate favicon if set)."""
+    from PIL import Image
+    src = None
+    for rel in (st.get('favicon'), st.get('logo')):
+        if rel and photo_ok(rel) and os.path.exists(os.path.join(CONTENT, rel)): src = os.path.join(CONTENT, rel); break
+    src = src or os.path.join(ROOT, 'assets', 'favicon.png')
+    im = Image.open(src).convert('RGBA')
+    side = max(im.size); sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    sq.resize((256, 256), Image.LANCZOS).save(os.path.join(OUT, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+    for n in (192, 512): sq.resize((n, n), Image.LANCZOS).save(os.path.join(OUT, 'icon-%d.png' % n), optimize=True)
+    # iPhones fill transparent corners with black, so the home-screen icon gets a white square behind the logo
+    ap = Image.new('RGBA', (180, 180), (255, 255, 255, 255)); logo = sq.resize((160, 160), Image.LANCZOS); ap.paste(logo, (10, 10), logo)
+    ap.convert('RGB').save(os.path.join(OUT, 'apple-touch-icon.png'), optimize=True)
+    site = st.get('site_title') or 'YWAM San Francisco Bay Area'
+    json.dump({'name': site, 'short_name': 'YWAM Bay Area', 'start_url': BASE, 'display': 'browser', 'background_color': '#ffffff',
+               'theme_color': '#131516', 'icons': [{'src': asset('icon-192.png'), 'sizes': '192x192', 'type': 'image/png'},
+                                                   {'src': asset('icon-512.png'), 'sizes': '512x512', 'type': 'image/png'}]},
+              open(os.path.join(OUT, 'site.webmanifest'), 'w'), indent=1)
 
 # ---------------------------------------------------------------- page bodies
 def section_html(sec, key, ctx, page_type):
@@ -422,7 +574,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'))
     if os.path.isdir(os.path.join(ROOT, 'admin')):
         shutil.copytree(os.path.join(ROOT, 'admin'), os.path.join(OUT, 'admin'))
-    v = file_hash(os.path.join(ROOT, 'assets', 'site.css'), os.path.join(ROOT, 'assets', 'site.js'))
+    v = file_hash(*(os.path.join(ROOT, 'assets', n) for n in ('site.css', 'site.js', 'ga.js')))
     pages_dir = os.path.join(CONTENT, 'pages')
     sitemap = []
     siblings = {}
@@ -433,6 +585,15 @@ def main():
         for i, p in enumerate(posts):
             key = '/' + str(p['url']).strip('/') + '/'
             siblings.setdefault(key, (posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None))
+    # page titles, so that pages sharing one (like each place's "pioneering" list) get their place added in the tab
+    titles = {}
+    for f in os.listdir(pages_dir):
+        if f.endswith('.json'):
+            try: titles[f[:-5]] = str(json.load(open(os.path.join(pages_dir, f), encoding='utf-8')).get('title') or '')
+            except ValueError: pass
+    title_count = {}
+    for t in titles.values(): title_count[t.lower()] = title_count.get(t.lower(), 0) + 1
+    legal = [(n, '/' + k) for n, k in (('Privacy', 'privacy'), ('Terms', 'terms')) if k in titles]
     for f in sorted(os.listdir(pages_dir)):
         if not f.endswith('.json'): continue
         page = json.load(open(os.path.join(pages_dir, f), encoding='utf-8'))
@@ -446,7 +607,9 @@ def main():
         page['path'] = path
         if page.get('type') not in PAGE_TYPES: page['type'] = 'page'
         ef = 'pages/' + f
-        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings}
+        top = name.split('--')[0]
+        parent = titles.get(top) if title_count.get(str(page.get('title') or '').lower(), 0) > 1 and top != name else None
+        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings, 'legal': legal, 'parent_title': parent}
         body = body_for(page, ef, ctx)
         doc = shell(st, page, body, ctx, ef)
         dest = os.path.join(OUT, path.strip('/'), 'index.html')
@@ -455,9 +618,9 @@ def main():
         if not page.get('noindex'): sitemap.append(SITE_URL + path)
     # photos: originals plus the resized copies
     shutil.copytree(os.path.join(CONTENT, 'uploads'), os.path.join(OUT, 'uploads'))
-    for size in SIZES:
-        d = os.path.join(ROOT, '_cache', 'w%d' % size)
-        if os.path.isdir(d): shutil.copytree(d, os.path.join(OUT, 'uploads', 'w%d' % size))
+    for folder in ['w%d' % size for size in SIZES] + ['wfull']:
+        d = os.path.join(ROOT, '_cache', folder)
+        if os.path.isdir(d): shutil.copytree(d, os.path.join(OUT, 'uploads', folder))
     # old addresses -> new pages (Squarespace URL mappings and menu folders)
     rp = os.path.join(CONTENT, 'redirects.json')
     for r in (json.load(open(rp)).get('redirects', []) if os.path.exists(rp) else []):
@@ -474,10 +637,22 @@ def main():
         ('User-agent: *\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n' % SITE_URL) if INDEXING else 'User-agent: *\nDisallow: /\n')
     if st.get('domain'): open(os.path.join(OUT, 'CNAME'), 'w').write(st['domain'].strip() + '\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
-    nf = {'path': '/404/', 'title': 'Page not found', 'type': 'page', 'sections': [{'id': 'main', 'items': [
-        {'t': 'text', 'html': '<h1>Page not found</h1><p>Sorry, that page isn’t here. It may have moved.</p>'},
-        {'t': 'button', 'text': 'Go to the home page', 'url': '/', 'size': 'small', 'align': 'left'}]}]}
-    open(os.path.join(OUT, '404.html'), 'w').write(shell(st, nf, body_for(nf, '', {'v': v}), {'v': v, 'forms': 0}, ''))
+    # the page shown for any address that doesn't exist: a way back home, to the contact page and to every menu link
+    links = []
+    for n in st.get('nav') or []:
+        for x in (n.get('items') or [n]):
+            if x.get('url') and x.get('label'): links.append('<li><a href="%s">%s</a></li>' % (esc(x['url']), esc(x['label'])))
+    nf = {'path': '/404/', 'title': 'Page not found', 'type': 'page', 'noindex': True, 'sections': [{'id': 'main', 'items': [
+        {'t': 'spacer', 'size': 1},
+        {'t': 'text', 'html': '<h2>Error 404</h2><h1>Page not found</h1><p>Sorry, that page isn’t here. It may have moved when the '
+                               'website was updated, or the address may have a typo.</p>'},
+        {'t': 'button', 'text': 'Go to the home page', 'url': '/', 'size': 'small', 'align': 'left'},
+        {'t': 'text', 'html': '<p>Can’t find what you need? <a href="/contact-us">Contact us</a> and we’ll help.</p>'},
+        {'t': 'line'},
+        {'t': 'text', 'html': '<h2>Or try one of these pages</h2><ul class="nf-links">%s</ul>' % ''.join(links)}]}]}
+    nf_html = shell(st, nf, body_for(nf, '', {'v': v}), {'v': v, 'forms': 0, 'legal': legal}, '').replace('<ul>', '<ul class="nf-links">', 1)
+    open(os.path.join(OUT, '404.html'), 'w').write(nf_html)
+    make_icons(st)
     print('built %d pages into %s' % (len(sitemap), os.path.relpath(OUT, ROOT)))
 
 if __name__ == '__main__':

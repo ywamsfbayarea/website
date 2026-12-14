@@ -17,10 +17,10 @@ links the Bay Area site already had; they're fine.
 
 | Path | What |
 |---|---|
-| `content/settings.json` | Menu (with folders), tagline, logo, footer links, form email, analytics IDs |
+| `content/settings.json` | Menu (with folders), tagline, site description, logo, footer links and contact details, phone quick buttons (`mobile_buttons`), form email, analytics IDs |
 | `content/pages/<name>.json` | One file per page. The address always comes from the file name (`/` → `--`; home = `home.json`); the `path` field must match it |
 | `content/redirects.json` | Old addresses → new pages (Squarespace URL mappings, menu folder addresses) |
-| `content/uploads/` | Photos (originals). The build makes 800/1600px copies in `_cache/` |
+| `content/uploads/` | Photos (originals). The build makes 800/1600/2400px copies (and a re-compressed full-size copy, `wfull/`) in `_cache/`; full camera-size originals are never offered to browsers, and opaque PNG photos become JPEGs |
 | `build.py` | The generator: content → `_site/` (HTML, sitemap, robots, 404, redirect pages) |
 | `assets/site.css`, `assets/site.js` | All styles; phone menu, menu folders, contact forms, motion (reveals, parallax, 3D tilt, sticky header) |
 | `admin/` | The admin page (pure JS), adapted from the SF site |
@@ -56,6 +56,21 @@ the Donate page's giving chooser is one).
   `rich()` in build.py rebuilds it from a real HTML parse (allowed tags only, text escaped); links go through `url()`
   (site paths, https, mailto, tel only). The service refuses changed page addresses and unknown types; hiding a page,
   changing its type or any code block needs an administrator.
+
+## Launch checklist items (Dec 2026)
+
+- Every page gets a `<title>` (pages sharing a title get their place added), a meta description (typed in the admin, or else the
+  page's first paragraph, or else its links; `description` in settings as the last resort), Open Graph/Twitter tags with the
+  page's first photo (1600px copy), a favicon set made from the logo (`favicon.ico`, `icon-192/512.png`, `apple-touch-icon.png`,
+  `site.webmanifest`), and `width`/`height` on every photo. Every photo in `content/` has alt text: keep filling it in.
+- `/privacy` and `/terms` (content/pages/privacy.json, terms.json) are linked in the footer automatically while they exist.
+  They describe only what the website does (forms via the service and Resend, Click & Pledge, analytics, embeds, GitHub Pages):
+  update them if that changes.
+- Cookies: the site sets none. Google Analytics (if an ID is set) loads only after the visitor accepts the small box from
+  `assets/ga.js`; `#cookie-settings` reopens it. Cloudflare Web Analytics needs no question.
+- Forms: errors under each field, a spinner while sending, the service's own error message, then a thank-you panel in place of the form.
+- Phones (≤860px): `mobile_buttons` (up to two) stay at the bottom once the page scrolls, hidden while typing and on the page they link to.
+- The 404 page links home, to Contact Us and to every menu link.
 
 ## Build and preview
 

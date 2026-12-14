@@ -38,7 +38,7 @@
         {
          "t": "image",
          "src": "uploads/screen-shot-2019-09-24-at-12-16-17-am-45c665.jpg",
-         "alt": "",
+         "alt": "Tim Svoboda speaking",
          "layout": "stack",
          "w": 399,
          "h": 399,
@@ -63,7 +63,7 @@
         {
          "t": "image",
          "src": "uploads/sylvia-square-c84999.jpg",
-         "alt": "",
+         "alt": "Sylvia Kamande",
          "layout": "stack",
          "w": 1365,
          "h": 1365,
@@ -88,7 +88,7 @@
         {
          "t": "image",
          "src": "uploads/bd9a4ce6-30dd-4d44-a62e-747394028088-1-201-a-b6cd85.jpg",
-         "alt": "",
+         "alt": "Mateo Alzate",
          "layout": "stack",
          "w": 2500,
          "h": 2500,
@@ -121,7 +121,7 @@
         {
          "t": "image",
          "src": "uploads/dsc-3662-fe6aaf.jpg",
-         "alt": "",
+         "alt": "Gabrielle Alzate",
          "layout": "stack",
          "w": 2226,
          "h": 2226,
@@ -152,7 +152,7 @@
             {
              "t": "image",
              "src": "uploads/jen-and-markus-2020-08-1758bc.jpg",
-             "alt": "",
+             "alt": "Markus and Jen Haeusser",
              "layout": "stack",
              "w": 1667,
              "h": 1667,
@@ -177,7 +177,7 @@
             {
              "t": "image",
              "src": "uploads/steve-442705.jpg",
-             "alt": "",
+             "alt": "Steve Binnquist",
              "layout": "stack",
              "w": 500,
              "h": 500,

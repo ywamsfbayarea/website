@@ -1,7 +1,7 @@
 {
  "path": "/contact-us/",
  "title": "Contact Us",
- "description": "",
+ "description": "Contact YWAM San Francisco Bay Area: send us a message with the form on this page.",
  "type": "page",
  "sections": [
   {
@@ -10,7 +10,7 @@
     {
      "t": "image",
      "src": "uploads/daiwei-lu-svkpufy6iv0-unsplash-cc1e70.jpg",
-     "alt": "",
+     "alt": "San Francisco and the Bay Bridge lit up at dusk",
      "layout": "collage",
      "w": 2500,
      "h": 1139,

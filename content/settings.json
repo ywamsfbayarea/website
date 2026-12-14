@@ -1,6 +1,7 @@
 {
  "site_title": "YWAM San Francisco Bay Area",
  "tagline": "Youth With A Mission San Francisco Bay Area",
+ "description": "Engaging the Bay Area with a Loving God. Join a life-changing mission experience in the San Francisco Bay Area with Youth With A Mission (YWAM).",
  "logo": "uploads/ywam-bay-area-circle-a1a699.png",
  "nav": [
   {
@@ -135,6 +136,19 @@
   }
  ],
  "footer_note": "",
+ "contact_email": "",
+ "contact_phone": "",
+ "contact_address": "",
+ "mobile_buttons": [
+  {
+   "label": "Contact us",
+   "url": "/contact-us"
+  },
+  {
+   "label": "Donate",
+   "url": "/donate"
+  }
+ ],
  "form_email": "office@ywamsanfrancisco.org",
  "analytics_cloudflare_token": "",
  "analytics_ga4_id": ""

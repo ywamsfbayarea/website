@@ -380,6 +380,7 @@
         });
       },
       fields: [F.text('site_title', 'Site name', { req: true }), F.text('tagline', 'Tagline', { full: true }),
+        F.area('description', 'Description for Google and sharing', { hint: 'Used for any page that has no description of its own (and no paragraph to borrow one from). About 120–155 characters.' }),
         F.photo('logo', 'Logo', { hint: 'A PNG with a transparent background works best. It keeps its transparency.' }),
         { k: 'nav', l: 'Main menu', t: 'list', add: 'Add a menu item', title: function (x) { return x.label || 'New menu item'; }, sub: function (x) { return x.items && x.items.length ? 'Folder · ' + x.items.length + ' link' + (x.items.length > 1 ? 's' : '') : (x.url || 'No link yet'); },
           blank: { label: '', url: '' },
@@ -388,7 +389,13 @@
               fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] }] },
         { k: 'footer_links', l: 'Footer links', t: 'list', add: 'Add a footer link', title: function (x) { return x.label || 'New link'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
           fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] },
-        F.area('footer_note', 'Footer note (optional)', { hint: 'A line of small print at the bottom of every page.' })] },
+        F.area('footer_note', 'Footer note (optional)', { hint: 'A line of small print at the bottom of every page.' }),
+        F.text('contact_email', 'Contact email in the footer (optional)', { hint: 'Shown at the bottom of every page, next to a link to the Contact Us page.' }),
+        F.text('contact_phone', 'Contact phone in the footer (optional)', { hint: 'Only a public office number.' }),
+        F.area('contact_address', 'Mailing address in the footer (optional)', { hint: 'One line per row, e.g. a PO box. The website is public: never a home address.' }),
+        { k: 'mobile_buttons', l: 'Buttons at the bottom of the screen on phones', t: 'list', add: 'Add a button', title: function (x) { return x.label || 'New button'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
+          hint: 'Up to two. They stay in view on phones as people scroll; the last one is filled in black. Remove both to turn this off.',
+          fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] }] },
     { id: 'settings', grp: 'Every page', file: 'settings.json', title: 'Settings', page: '', summary: 'Settings',
       intro: 'Where the website’s forms are sent, and visitor statistics.',
       fields: [{ k: 'form_email', l: 'Form emails', t: 'emails', full: true, hint: 'Every contact and sign-up form on the site is emailed here. Separate several addresses with commas. Nothing is stored on the website.' },
@@ -827,7 +834,7 @@
     }
     draw();
     var add = h('button', { class: 'btn ghost small add', type: 'button', 'data-tour': 'add', text: '+ ' + (f.add || 'Add'), onclick: function () { arr.push(JSON.parse(JSON.stringify(f.blank || {}))); changed(); draw(arr.length - 1); var last = list.lastChild; if (last) { var inp = last.querySelector('input,textarea,select'); if (inp) inp.focus(); last.scrollIntoView({ block: 'nearest' }); } } });
-    return h('div', { class: f.nested ? 'sublist' : '' }, h('div', { class: 'fld', style: 'margin-bottom:8px' }, h('span', { text: f.l })), list, add);
+    return h('div', { class: f.nested ? 'sublist' : '' }, h('div', { class: 'fld', style: 'margin-bottom:8px' }, h('span', { text: f.l }), f.hint ? h('small', { class: 'hint', text: f.hint }) : null), list, add);
   }
   SECTIONS.forEach(function (s) { (s.fields || []).forEach(function (f) { (f.fields || []).forEach(function (g) { if (g.t === 'list') g.nested = true; }); }); });
 

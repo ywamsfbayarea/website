@@ -74,7 +74,7 @@
         {
          "t": "image",
          "src": "uploads/unsplash-image-mnd-rka1o0q-8d02de.jpg",
-         "alt": "",
+         "alt": "A tidy desk with a laptop and flowers",
          "layout": "stack",
          "w": 2500,
          "h": 1406,
@@ -99,7 +99,7 @@
         {
          "t": "image",
          "src": "uploads/unsplash-image-fp-w4qsbrna-19c06d.jpg",
-         "alt": "",
+         "alt": "Someone looking out at the Golden Gate Bridge from the hills",
          "layout": "stack",
          "w": 2500,
          "h": 1406,
@@ -137,7 +137,7 @@
         {
          "t": "image",
          "src": "uploads/unsplash-image-vqonayzekts-5b4653.jpg",
-         "alt": "",
+         "alt": "Three people smiling behind a laptop",
          "layout": "stack",
          "w": 2500,
          "h": 1406,
@@ -179,7 +179,7 @@
         {
          "t": "image",
          "src": "uploads/ben-duchac-96dw4pow3qi-unsplash-281a63.jpg",
-         "alt": "",
+         "alt": "Friends sitting on the grass with a city skyline at sunset",
          "w": 1578,
          "h": 887
         }
@@ -191,7 +191,7 @@
         {
          "t": "image",
          "src": "uploads/unsplash-image-svkpufy6iv0-1f273b.jpg",
-         "alt": "",
+         "alt": "San Francisco and the Bay Bridge lit up at dusk",
          "w": 2499,
          "h": 1406
         }
@@ -203,7 +203,7 @@
         {
          "t": "image",
          "src": "uploads/you-x-ventures-oalh2mojuuk-unsplash-1e133d.jpg",
-         "alt": "",
+         "alt": "A team planning with sticky notes on a whiteboard",
          "w": 1666,
          "h": 937
         }

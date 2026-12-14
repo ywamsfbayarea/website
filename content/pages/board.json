@@ -26,7 +26,7 @@
             {
              "t": "image",
              "src": "uploads/tim-and-karol-bay-area-sweaters-6bcd1a.jpg",
-             "alt": "",
+             "alt": "Tim and Karol Svoboda",
              "w": 3516,
              "h": 3856,
              "ratio": 120.0
@@ -69,7 +69,7 @@
         {
          "t": "image",
          "src": "uploads/david-singh-photo-0f39bc.jpg",
-         "alt": "",
+         "alt": "David R. Singh",
          "w": 1125,
          "h": 2000,
          "ratio": 120.0
@@ -114,7 +114,7 @@
             {
              "t": "image",
              "src": "uploads/john-briggs-ed9ca1.jpg",
-             "alt": "",
+             "alt": "John Briggs",
              "w": 342,
              "h": 480,
              "ratio": 120.0
@@ -157,7 +157,7 @@
         {
          "t": "image",
          "src": "uploads/shani-mahany-8ed000.jpg",
-         "alt": "",
+         "alt": "Shani Mahany",
          "w": 2048,
          "h": 2048
         }
@@ -195,7 +195,7 @@
         {
          "t": "image",
          "src": "uploads/kirsten-markley-37dc33.jpg",
-         "alt": "",
+         "alt": "Kirsten Markley",
          "w": 1159,
          "h": 960
         }
@@ -233,7 +233,7 @@
         {
          "t": "image",
          "src": "uploads/img-5616-afc515.jpg",
-         "alt": "",
+         "alt": "Steve Binnquist",
          "w": 1737,
          "h": 1737
         }
@@ -263,7 +263,7 @@
         {
          "t": "image",
          "src": "uploads/andy-vaughan-f81b0f.jpg",
-         "alt": "",
+         "alt": "Andy Vaughan",
          "w": 1982,
          "h": 1990
         }

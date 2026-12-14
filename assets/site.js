@@ -26,34 +26,92 @@
     if (!e.target.closest || e.target.closest('.nav-folder')) return;
     Array.prototype.forEach.call(document.querySelectorAll('.nav .nav-folder.open'), function (o) { o.classList.remove('open'); o.firstChild.setAttribute('aria-expanded', 'false'); });
   });
-  // ---- contact forms: sent through the site's admin service, which emails the team
+  // ---- contact forms: sent through the site's admin service, which emails the team.
+  // Each field says what's wrong right under it; sending shows a spinner; success replaces the form with a thank-you.
   var service = document.body.getAttribute('data-form-service') || '';
   Array.prototype.forEach.call(document.querySelectorAll('form[data-form]'), function (form) {
-    var msg = form.querySelector('.form-msg'), sendBtn = form.querySelector('button[type=submit]');
+    var msg = form.querySelector('.form-msg'), sendBtn = form.querySelector('button[type=submit]'), tried = false, uid = 0;
+    var fields = Array.prototype.filter.call(form.querySelectorAll('input, textarea'), function (el) { return el.name !== 'website'; });
     function say(t, bad) { msg.textContent = t; msg.className = 'form-msg' + (bad ? ' bad' : ''); }
+    function box(el) { return el.closest('.ff-name label') || el.closest('.ff') || el.parentNode; }
+    function labelOf(el) { var sp = box(el).querySelector('span'); return sp ? sp.textContent.replace(/\*/g, '').trim() : 'this field'; }
+    function problem(el) {
+      var v = el.value.trim();
+      if (el.required && !v) return 'Please fill in ' + labelOf(el).toLowerCase() + '.';
+      if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Please check the email address. It should look like name@example.com.';
+      if (el.type === 'tel' && v && !/^[0-9+().\s-]{7,}$/.test(v)) return 'Please check the phone number.';
+      return '';
+    }
+    function mark(el) {
+      var p = problem(el), b = box(el), m = b.querySelector('.ff-err');
+      if (p) {
+        if (!m) { m = document.createElement('span'); m.className = 'ff-err'; m.id = (form.id || 'form') + '-err' + (++uid); b.appendChild(m); }
+        m.textContent = p; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', m.id); b.classList.add('bad');
+      } else {
+        if (m) m.parentNode.removeChild(m);
+        el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); b.classList.remove('bad');
+      }
+      return !p;
+    }
+    fields.forEach(function (el) {
+      el.addEventListener('input', function () { if (tried || el.hasAttribute('aria-invalid')) mark(el); });
+      el.addEventListener('blur', function () { if (el.value.trim() || tried) mark(el); });
+    });
+    function busy(on) {
+      sendBtn.disabled = on; sendBtn.classList.toggle('busy', on);
+      if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+    }
+    function thanks() {
+      var done = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'), again = document.createElement('button');
+      var t = (form.getAttribute('data-thanks') || '').trim();
+      done.className = 'form-done'; done.setAttribute('role', 'status'); done.tabIndex = -1;
+      h.textContent = /^thank you!?$/i.test(t) || !t ? 'Thank you!' : t;
+      p.textContent = 'Your message was sent to our team. You can close this page, or keep looking around.';
+      again.type = 'button'; again.className = 'btn btn-small btn-ghost'; again.textContent = 'Send another message';
+      again.addEventListener('click', function () { done.parentNode.removeChild(done); form.hidden = false; say(''); (fields[0] || form).focus(); });
+      done.appendChild(h); done.appendChild(p); done.appendChild(again);
+      form.hidden = true; form.parentNode.insertBefore(done, form.nextSibling);
+      done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (window.gtag) window.gtag('event', 'generate_lead', { form_name: form.getAttribute('data-form') || '' });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var fields = {}, missing = null;
-      Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) {
-        if (el.name === 'website') return;
-        if (el.required && !el.value.trim() && !missing) missing = el;
-        if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value) && !missing) missing = el;
-        fields[el.name] = el.value.trim();
-      });
-      if (missing) { say('Please fill in “' + (missing.name || 'this field') + '”.', true); missing.focus(); return; }
+      tried = true;
+      var bad = fields.filter(function (el) { return !mark(el); });
+      if (bad.length) { say(bad.length === 1 ? 'Please fix the field marked in red.' : 'Please fix the ' + bad.length + ' fields marked in red.', true); bad[0].focus(); return; }
       if (!service) { say('Sorry, this form isn’t connected yet. Please email us instead.', true); return; }
-      sendBtn.disabled = true; say('Sending…');
+      var data = {};
+      fields.forEach(function (el) { data[el.name] = el.value.trim(); });
+      busy(true); say('Sending…');
+      var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
       fetch(service.replace(/\/$/, '') + '/form', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, referrerPolicy: 'no-referrer',
-        body: JSON.stringify({ form: form.getAttribute('data-form'), page: location.pathname, fields: fields, website: (form.querySelector('[name=website]') || {}).value || '' })
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ form: form.getAttribute('data-form'), page: location.pathname, fields: data, website: (form.querySelector('[name=website]') || {}).value || '' })
       }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.reset(); say(form.getAttribute('data-thanks') || 'Thank you!');
-      }).catch(function () {
-        say('Sorry, that didn’t send. Please try again in a minute, or email us.', true);
-      }).then(function () { sendBtn.disabled = false; });
+        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { var err = new Error(r.status); err.status = r.status; err.text = j && j.error; throw err; });
+        form.reset(); tried = false; say(''); thanks();
+      }).catch(function (err) {
+        var st = err && err.status;
+        say(err && err.text && st !== 400 ? err.text + (st >= 500 ? ' Your message is still here.' : '')
+          : st === 429 ? 'Too many messages were sent from here just now. Please wait a few minutes and try again, or email us.'
+          : st === 400 || st === 413 ? 'Sorry, the form couldn’t be sent as it is. Please shorten your message or check the fields, then try again.'
+          : !navigator.onLine ? 'You seem to be offline. Your message is still here: please try again once you’re connected.'
+          : 'Sorry, that didn’t send. Your message is still here: please try again in a minute, or email us.', true);
+      }).then(function () { clearTimeout(timer); busy(false); });
     });
   });
+
+  // ---- photos: a soft grey placeholder until each one has loaded
+  Array.prototype.forEach.call(document.querySelectorAll('main img'), function (img) {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('ld');
+    function done() { img.classList.remove('ld'); }
+    img.addEventListener('load', done); img.addEventListener('error', done);
+  });
+
+  // ---- phones: keep the quick buttons (Contact us, Donate) out of the way while someone is typing
+  document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('input, textarea, select')) document.body.classList.add('typing'); });
+  document.addEventListener('focusout', function () { document.body.classList.remove('typing'); });
 
   // ---- motion: reveals, parallax, 3D tilt, sticky header, progress bar, back-to-top
   var root = document.documentElement, body = document.body;
@@ -127,6 +185,7 @@
     if (bar) bar.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
     body.classList.toggle('stuck', y > stuckAt);
     body.classList.toggle('show-top', y > vh * 1.2);
+    body.classList.toggle('show-cta', !editing && y > vh * 0.6);
     if (head) head.classList.toggle('scrolled', y > 24);
     if (!anim) return;
     bands.forEach(function (img) {

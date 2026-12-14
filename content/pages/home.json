@@ -1,7 +1,7 @@
 {
  "path": "/",
  "title": "YWAMSFBAYAREA.ORG",
- "description": "",
+ "description": "Engaging the Bay Area with a Loving God. Join a life-changing mission experience in the San Francisco Bay Area with Youth With A Mission (YWAM).",
  "type": "index",
  "sections": [
   {
@@ -13,7 +13,7 @@
     {
      "t": "image",
      "src": "uploads/ywam-bay-area-white-a56eb8.png",
-     "alt": "",
+     "alt": "YWAM San Francisco Bay Area",
      "w": 643,
      "h": 203
     },
@@ -117,7 +117,7 @@
         {
          "t": "image",
          "src": "uploads/ywam1-72fe63.png",
-         "alt": "",
+         "alt": "Illustration of people from many cultures sharing a meal in the city: People",
          "w": 420,
          "h": 420,
          "link": "/peoples"
@@ -143,7 +143,7 @@
             {
              "t": "image",
              "src": "uploads/ywam2-e70ac8.png",
-             "alt": "",
+             "alt": "Illustrated map of the San Francisco Bay Area: Places",
              "w": 420,
              "h": 420,
              "link": "/places"
@@ -163,7 +163,7 @@
             {
              "t": "image",
              "src": "uploads/ywam3-03dd8d.png",
-             "alt": "",
+             "alt": "Illustration of a skateboarder in front of the San Francisco skyline: Passions",
              "w": 420,
              "h": 420,
              "link": "/passions"
@@ -240,7 +240,7 @@
         {
          "t": "image",
          "src": "uploads/sid-verma-bttaoeyx8ti-unsplash-8d7796.jpg",
-         "alt": "",
+         "alt": "Waves on the rocky California coast seen from above",
          "w": 2500,
          "h": 1403,
          "ratio": 69.99
@@ -257,7 +257,7 @@
         {
          "t": "image",
          "src": "uploads/amogh-manjunath-hksflo1t8ia-unsplash-007888.jpg",
-         "alt": "",
+         "alt": "A cable car climbing a San Francisco street toward the Bay Bridge",
          "w": 2500,
          "h": 2500
         },
@@ -278,7 +278,7 @@
         {
          "t": "image",
          "src": "uploads/sebastien-gabriel-xorffupufeu-unsplash-6010d9.jpg",
-         "alt": "",
+         "alt": "A hot air balloon over vineyards, reflected in a lake",
          "w": 1562,
          "h": 1562
         },
@@ -294,7 +294,7 @@
         {
          "t": "image",
          "src": "uploads/victoria-palacios-dfo06-dqxpa-unsplash-eb5668.jpg",
-         "alt": "",
+         "alt": "Giant redwood trees in the fog",
          "w": 2500,
          "h": 2500
         },
@@ -310,7 +310,7 @@
         {
          "t": "image",
          "src": "uploads/image-asset-375aaf.jpeg",
-         "alt": "",
+         "alt": "A hand holding up a phone among city billboards",
          "w": 1667,
          "h": 1667
         },
@@ -397,7 +397,7 @@
         {
          "t": "image",
          "src": "uploads/ywam5-812fbb.png",
-         "alt": "",
+         "alt": "Illustration of a group of young people celebrating on a hillside at sunrise: Discipleship Training School",
          "w": 420,
          "h": 420,
          "link": "/discipleship"
@@ -424,7 +424,7 @@
         {
          "t": "image",
          "src": "uploads/ywam4-76da17.png",
-         "alt": "",
+         "alt": "Illustration of a team planning together around a map: Staff opportunities",
          "w": 420,
          "h": 420,
          "link": "/staff-opportunities"
@@ -451,7 +451,7 @@
         {
          "t": "image",
          "src": "uploads/ywam6-dddf2a.png",
-         "alt": "",
+         "alt": "Illustration of a hiker planting a flag on a mountain top: Pioneering",
          "w": 420,
          "h": 420,
          "link": "/pioneering-opportunities"
@@ -519,7 +519,7 @@
         {
          "t": "image",
          "src": "uploads/ecfa-crop-240d7d.png",
-         "alt": "",
+         "alt": "ECFA Accredited seal",
          "w": 652,
          "h": 652,
          "link": "https://www.ecfa.org/MemberProfile.aspx?ID=44830"
@@ -538,7 +538,7 @@
             {
              "t": "image",
              "src": "uploads/guidestarseals-gold-med-801f4f.png",
-             "alt": "",
+             "alt": "GuideStar Gold Seal of Transparency",
              "w": 450,
              "h": 450,
              "link": "https://www.guidestar.org/profile/94-3218675"
@@ -551,7 +551,7 @@
             {
              "t": "image",
              "src": "uploads/seal2-58ea66.jpg",
-             "alt": "",
+             "alt": "Candid Gold Transparency 2025 seal",
              "w": 338,
              "h": 338,
              "link": "https://app.candid.org/profile/8419074/youth-with-a-mission-san-francisco-94-3218675"
@@ -686,7 +686,7 @@
         {
          "t": "image",
          "src": "uploads/ywam-international-d77b68.png",
-         "alt": "",
+         "alt": "YWAM International logo",
          "w": 2500,
          "h": 655,
          "link": "http://ywam.org/"
