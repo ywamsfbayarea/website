@@ -354,7 +354,7 @@ def service_url(st):
         return ''
 
 def csp(st, has_code):
-    script = ["'self'", 'https://static.cloudflareinsights.com', 'https://www.googletagmanager.com']
+    script = ["'self'", 'https://static.cloudflareinsights.com', 'https://*.googletagmanager.com']
     if has_code: script += ["'unsafe-inline'", 'https://resources.connect.clickandpledge.com', 'https://connect.clickandpledge.com']
     return '; '.join([
         "default-src 'self'",
@@ -363,7 +363,7 @@ def csp(st, has_code):
         'font-src https://fonts.gstatic.com',
         "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
         "frame-src https://maps.google.com https://www.google.com https://connect.clickandpledge.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
-        "connect-src 'self' %s https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com",
+        "connect-src 'self' %s https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         "form-action 'self' https://connect.clickandpledge.com",
         "base-uri 'self'",
     ]).replace('%s', service_url(st) or 'https://*.workers.dev')
