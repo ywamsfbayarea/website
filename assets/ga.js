@@ -1,9 +1,9 @@
-/* Google Analytics 4, loaded only when an ID is set in the admin (Settings), and only after the visitor says yes.
+/* Google Analytics 4 and/or Google Tag Manager, loaded only when an ID is set in the admin (Settings), and only after the visitor says yes.
    Google Analytics sets cookies, so the first visit shows a small choice; the answer is remembered in this browser.
    Cloudflare Web Analytics (the other option in Settings) sets no cookies and needs no question. */
 (function () {
-  var s = document.currentScript, id = s && s.getAttribute('data-ga'), privacy = s && s.getAttribute('data-privacy');
-  if (!id) return;
+  var s = document.currentScript, id = s && s.getAttribute('data-ga'), gtm = s && s.getAttribute('data-gtm'), privacy = s && s.getAttribute('data-privacy');
+  if (!id && !gtm) return;
   var KEY = 'analytics-consent', loaded = false;
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -11,8 +11,10 @@
     if (loaded) return; loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date()); window.gtag('config', id);
-    var t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(t);
+    window.gtag('js', new Date());
+    function add(src) { var t = document.createElement('script'); t.async = true; t.src = src; document.head.appendChild(t); }
+    if (id) { window.gtag('config', id); add('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id)); }
+    if (gtm) { window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm)); }
   }
   function ask() {
     if (document.querySelector('.cookie')) return;

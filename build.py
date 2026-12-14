@@ -386,8 +386,11 @@ def shell(st, page, body, ctx, edit_file):
     analytics = ''
     if st.get('analytics_cloudflare_token'):
         analytics += '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % esc(re.sub(r'[^A-Za-z0-9]', '', st['analytics_cloudflare_token']))
-    if st.get('analytics_ga4_id'):
-        analytics += '<script defer src="%s" data-ga="%s" data-privacy="%s"></script>' % (esc(asset('assets/ga.js?v=' + ctx['v'])), esc(re.sub(r'[^A-Za-z0-9-]', '', st['analytics_ga4_id'])), esc(url('/privacy')))
+    ga = re.sub(r'[^A-Za-z0-9-]', '', str(st.get('analytics_ga4_id') or ''))
+    gtm = re.sub(r'[^A-Za-z0-9-]', '', str(st.get('analytics_gtm_id') or ''))
+    if ga or gtm:  # Google Analytics and/or Google Tag Manager: both wait for the visitor's yes (assets/ga.js)
+        analytics += '<script defer src="%s" data-ga="%s" data-gtm="%s" data-privacy="%s"></script>' % (
+            esc(asset('assets/ga.js?v=' + ctx['v'])), esc(ga), esc(gtm), esc(url('/privacy')))
     foot_links = ''.join('<a href="%s"%s>%s</a>' % (esc(url(l.get('url'))), E('settings.json|footer_links.%d.label' % i), esc(l.get('label')))
                          for i, l in enumerate(st.get('footer_links') or []))
     note = '<div class="foot-note"%s>%s</div>' % (E('settings.json|footer_note'), rich(st['footer_note'])) if st.get('footer_note') else ''

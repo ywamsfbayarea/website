@@ -400,7 +400,8 @@
       intro: 'Where the website’s forms are sent, and visitor statistics.',
       fields: [{ k: 'form_email', l: 'Form emails', t: 'emails', full: true, hint: 'Every contact and sign-up form on the site is emailed here. Separate several addresses with commas. Nothing is stored on the website.' },
         { k: 'analytics_cloudflare_token', t: 'text', full: true, l: 'Cloudflare Web Analytics token (optional, no cookies)', hint: 'The 32-character token from Cloudflare → Web Analytics → Add a site. Leave empty to turn off.' },
-        { k: 'analytics_ga4_id', t: 'text', full: true, l: 'Google Analytics 4 measurement ID (optional)', hint: 'Looks like G-ABC123XYZ. Leave empty for no Google Analytics.' }] }
+        { k: 'analytics_ga4_id', t: 'text', full: true, l: 'Google Analytics 4 measurement ID (optional)', hint: 'Looks like G-ABC123XYZ. Leave empty for no Google Analytics. Not needed if Google Analytics is set up inside Tag Manager.' },
+        { k: 'analytics_gtm_id', t: 'text', full: true, l: 'Google Tag Manager container ID (optional)', hint: 'Looks like GTM-ABC1234. Tags run only after a visitor accepts cookies. Leave empty for no Tag Manager.' }] }
   ];
   function pageSec(name) {
     var p = PAGE_MAP[name] || {};
